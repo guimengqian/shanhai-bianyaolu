@@ -1,0 +1,139 @@
+/* 白泽图 · 全身人物小人（配合 js/figures.js）
+ * .fig 的 left/top = 脚底中心；内部元素都相对这个点绝对定位。
+ * 状态：.walk 行走 / .left 面朝左 / .hl 可交谈高亮
+ */
+.fig { position: absolute; width: 0; height: 0; --t0: 0s; --wp: .55s; --as: 1; --st: 1; --lean: 0deg; --ph: 0s; }
+.fig > * { position: absolute; }
+.fig .fig-svg { overflow: visible; display: block; transition: filter .25s; }
+
+/* 接触阴影：深色软椭圆 */
+.fig .fig-shadow {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(4, 5, 9, .78), rgba(4, 5, 9, .5) 45%, rgba(4, 5, 9, .18) 75%, rgba(4, 5, 9, 0));
+}
+/* 高亮光圈（脚下） */
+.fig .fig-ring {
+  border-radius: 50%; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(closest-side, rgba(255, 179, 92, 0), rgba(255, 179, 92, .0) 58%, rgba(255, 190, 110, .55) 80%, rgba(255, 179, 92, 0));
+}
+.fig.hl .fig-ring { opacity: 1; animation: fz-ring 1.6s ease-in-out infinite; }
+.fig.hl .fig-svg {
+  filter: drop-shadow(0 0 1.2px rgba(255, 214, 150, .95)) drop-shadow(0 0 7px rgba(255, 160, 80, .5));
+}
+/* 绥娘：极淡的月白冷辉 */
+.fig .fig-aura {
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(223, 230, 234, .13), rgba(223, 230, 234, .05) 60%, rgba(223, 230, 234, 0));
+}
+
+/* ---------- SVG 关节：所有活动部件都绕自身局部原点转动（JS 已把原点放在关节处） ---------- */
+.fig .f-flip, .fig .f-walk, .fig .f-th, .fig .f-sh, .fig .f-au, .fig .f-af, .fig .f-hd {
+  transform-box: view-box; transform-origin: 0 0;
+}
+.fig .f-up  { transform-box: view-box; transform-origin: 0 var(--hip); }
+.fig .f-hem { transform-box: view-box; transform-origin: 0 var(--waist); }
+.fig.left .f-flip { transform: scaleX(-1); }
+
+/* ---------- 待机：呼吸起伏 ---------- */
+.fig .f-up { transform: rotate(var(--lean)); animation: fz-breath 3.6s ease-in-out infinite; animation-delay: var(--ph); }
+.fig .f-hd { animation: fz-idlehead 5.2s ease-in-out infinite; animation-delay: var(--ph); }
+.fig .f-armF .f-au { transform: rotate(11deg); }
+.fig .f-armB .f-au { transform: rotate(-10deg); }
+.fig .f-armF .f-af { transform: rotate(-16deg); }
+.fig .f-armB .f-af { transform: rotate(-6deg); }
+.fig .f-legF .f-th { transform: rotate(2deg); }
+.fig .f-legB .f-th { transform: rotate(-2deg); }
+
+@keyframes fz-breath {
+  0%, 100% { transform: rotate(var(--lean)) translateY(0); }
+  50% { transform: rotate(var(--lean)) translateY(-1.5px) scaleY(1.004); }
+}
+@keyframes fz-idlehead { 0%, 100% { transform: rotate(-.8deg); } 50% { transform: rotate(.8deg); } }
+@keyframes fz-ring { 0%, 100% { transform: scale(.94); } 50% { transform: scale(1.05); } }
+
+/* ---------- 行走循环（周期 --wp，约 .55s） ---------- */
+.fig.walk .f-walk { animation: fz-bob var(--wp) linear infinite; animation-delay: var(--t0); }
+.fig.walk .f-legF .f-th { animation: fz-th var(--wp) linear infinite; animation-delay: var(--t0); }
+.fig.walk .f-legF .f-sh { animation: fz-sh var(--wp) linear infinite; animation-delay: var(--t0); }
+.fig.walk .f-legB .f-th { animation: fz-th var(--wp) linear infinite; animation-delay: calc(var(--t0) + var(--wp) * -.5); }
+.fig.walk .f-legB .f-sh { animation: fz-sh var(--wp) linear infinite; animation-delay: calc(var(--t0) + var(--wp) * -.5); }
+/* 手臂与同侧腿反向 */
+.fig.walk .f-armF .f-au { animation: fz-au var(--wp) ease-in-out infinite; animation-delay: calc(var(--t0) + var(--wp) * -.5); }
+.fig.walk .f-armF .f-af { animation: fz-af var(--wp) ease-in-out infinite; animation-delay: calc(var(--t0) + var(--wp) * -.5); }
+.fig.walk .f-armB .f-au { animation: fz-au var(--wp) ease-in-out infinite; animation-delay: var(--t0); }
+.fig.walk .f-armB .f-af { animation: fz-af var(--wp) ease-in-out infinite; animation-delay: var(--t0); }
+.fig.walk .f-up  { animation: fz-lean calc(var(--wp) / 2) ease-in-out infinite alternate; animation-delay: var(--t0); }
+.fig.walk .f-hem { animation: fz-hem calc(var(--wp) / 2) ease-in-out infinite alternate; animation-delay: var(--t0); }
+.fig.walk .f-hd  { animation: fz-nod calc(var(--wp) / 2) ease-in-out infinite alternate; animation-delay: calc(var(--t0) + var(--wp) * -.12); }
+.fig.walk .fig-shadow { animation: fz-shadow calc(var(--wp) / 2) linear infinite; animation-delay: var(--t0); }
+
+/* 大腿：0% 前脚落地 → 55% 蹬地 → 80% 收腿前送 */
+@keyframes fz-th {
+  0%   { transform: rotate(calc(-17deg * var(--st))); }
+  15%  { transform: rotate(calc(-11deg * var(--st))); }
+  30%  { transform: rotate(calc(-1deg * var(--st))); }
+  45%  { transform: rotate(calc(11deg * var(--st))); }
+  55%  { transform: rotate(calc(17deg * var(--st))); }
+  68%  { transform: rotate(calc(9deg * var(--st))); }
+  80%  { transform: rotate(calc(-9deg * var(--st))); }
+  92%  { transform: rotate(calc(-19deg * var(--st))); }
+  100% { transform: rotate(calc(-17deg * var(--st))); }
+}
+/* 小腿（相对大腿）：摆动期屈膝 */
+@keyframes fz-sh {
+  0%   { transform: rotate(calc(3deg * var(--st))); }
+  15%  { transform: rotate(calc(8deg * var(--st))); }
+  30%  { transform: rotate(calc(4deg * var(--st))); }
+  45%  { transform: rotate(calc(3deg * var(--st))); }
+  55%  { transform: rotate(calc(14deg * var(--st))); }
+  68%  { transform: rotate(calc(46deg * var(--st))); }
+  80%  { transform: rotate(calc(42deg * var(--st))); }
+  92%  { transform: rotate(calc(10deg * var(--st))); }
+  100% { transform: rotate(calc(3deg * var(--st))); }
+}
+/* 身体起伏：按两腿实际高度算出（双脚着地时最低），单位为腿长的比例 */
+@keyframes fz-bob {
+  0%, 50%, 100% { transform: translateY(calc(var(--bob) * .037)); }
+  10%, 60% { transform: translateY(calc(var(--bob) * .016)); }
+  20%, 70% { transform: translateY(calc(var(--bob) * .0045)); }
+  28%, 78% { transform: translateY(0); }
+  40%, 90% { transform: translateY(calc(var(--bob) * .012)); }
+}
+@keyframes fz-au {
+  0%, 100% { transform: rotate(calc(-20deg * var(--as))); }
+  50% { transform: rotate(calc(21deg * var(--as))); }
+}
+@keyframes fz-af {
+  0%, 100% { transform: rotate(calc(-28deg * var(--as))); }
+  50% { transform: rotate(calc(-6deg * var(--as))); }
+}
+@keyframes fz-lean {
+  from { transform: rotate(calc(var(--lean) + 2deg)) translateY(0); }
+  to   { transform: rotate(calc(var(--lean) + 3.2deg)) translateY(-.6px); }
+}
+@keyframes fz-hem {
+  from { transform: skewX(-5deg); }
+  to   { transform: skewX(1deg); }
+}
+@keyframes fz-nod {
+  from { transform: rotate(-1.4deg); }
+  to   { transform: rotate(.6deg); }
+}
+@keyframes fz-shadow {
+  0%, 100% { transform: scaleX(1.06); }
+  50% { transform: scaleX(.94); }
+}
+
+/* 豆子跑得更欢：步子更大 */
+.fig-douzi.walk .f-up { animation-name: fz-lean-kid; }
+@keyframes fz-lean-kid {
+  from { transform: rotate(4deg) translateY(0); }
+  to   { transform: rotate(6deg) translateY(-1px); }
+}
+/* 绥娘：步子轻，衣摆拖后 */
+.fig-suiniang.walk .f-hem { animation-name: fz-hem-robe; }
+@keyframes fz-hem-robe {
+  from { transform: skewX(-7deg); }
+  to   { transform: skewX(-3deg); }
+}
+.fig-laosang.walk .f-hem { animation-name: fz-hem-robe; }

@@ -1,0 +1,175 @@
+{
+  "layers": [
+    {
+      "name": "sky",
+      "depth": 0.05
+    },
+    {
+      "name": "far2",
+      "depth": 0.12,
+      "blur": 1.6
+    },
+    {
+      "fog": true,
+      "depth": 0.16,
+      "top": 300,
+      "height": 150,
+      "color": "#7d93a6",
+      "opacity": 0.18,
+      "speed": 5,
+      "seed": 2
+    },
+    {
+      "name": "far",
+      "depth": 0.25,
+      "blur": 0.9
+    },
+    {
+      "fog": true,
+      "depth": 0.32,
+      "top": 340,
+      "height": 190,
+      "color": "#7d93a6",
+      "opacity": 0.26,
+      "speed": 8,
+      "seed": 3
+    },
+    {
+      "name": "hill",
+      "depth": 0.45,
+      "blur": 0.5
+    },
+    {
+      "fog": true,
+      "depth": 0.55,
+      "top": 470,
+      "height": 150,
+      "color": "#4a5e70",
+      "opacity": 0.28,
+      "speed": 12,
+      "seed": 4
+    },
+    {
+      "name": "mid",
+      "depth": 0.72,
+      "blur": 0.3
+    },
+    {
+      "name": "main",
+      "depth": 1
+    },
+    {
+      "fog": true,
+      "depth": 1.08,
+      "top": 650,
+      "height": 220,
+      "color": "#7d93a6",
+      "opacity": 0.12,
+      "speed": 20,
+      "seed": 5
+    },
+    {
+      "name": "front",
+      "depth": 1.8,
+      "blur": 3,
+      "front": true
+    }
+  ],
+  "glows": [
+    {
+      "x": 1395,
+      "y": 115,
+      "r": 260,
+      "color": "#dfe6ea",
+      "opacity": 0.32,
+      "flicker": 0,
+      "depth": 0.05
+    },
+    {
+      "x": 1085,
+      "y": 228,
+      "r": 110,
+      "color": "#bfe8dc",
+      "opacity": 0.22,
+      "flicker": 0,
+      "depth": 0.25
+    },
+    {
+      "x": 1040,
+      "y": 205,
+      "r": 26,
+      "color": "#d8f3ea",
+      "opacity": 0.6,
+      "flicker": 0,
+      "depth": 0.25
+    },
+    {
+      "x": 1094,
+      "y": 229,
+      "r": 22,
+      "color": "#d8f3ea",
+      "opacity": 0.55,
+      "flicker": 0,
+      "depth": 0.25
+    },
+    {
+      "x": 1067,
+      "y": 262,
+      "r": 22,
+      "color": "#d8f3ea",
+      "opacity": 0.5,
+      "flicker": 0,
+      "depth": 0.25
+    },
+    {
+      "x": 245,
+      "y": 283,
+      "r": 40,
+      "color": "#ffb35c",
+      "opacity": 0.45,
+      "flicker": 0.3,
+      "depth": 0.45
+    },
+    {
+      "x": 1418,
+      "y": 556,
+      "r": 110,
+      "color": "#5fa08a",
+      "opacity": 0.2,
+      "flicker": 0,
+      "depth": 0.45
+    },
+    {
+      "x": 790,
+      "y": 512,
+      "r": 170,
+      "color": "#ffb060",
+      "opacity": 0.55,
+      "flicker": 0.6,
+      "depth": 0.72
+    },
+    {
+      "x": 528,
+      "y": 474,
+      "r": 100,
+      "color": "#ffb060",
+      "opacity": 0.45,
+      "flicker": 0.5,
+      "depth": 0.72
+    }
+  ],
+  "rays": [
+    {
+      "x": 1395,
+      "y": 115,
+      "angle": 232,
+      "spread": 30,
+      "length": 1300,
+      "color": "#dfe6ea",
+      "opacity": 0.12,
+      "depth": 0.1
+    }
+  ],
+  "vignette": 1,
+  "grain": 0.13
+}

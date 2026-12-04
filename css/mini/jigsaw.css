@@ -1,0 +1,71 @@
+/* 小游戏：铜片拼字 */
+.mini-jigsaw { background: #0d0b0a; user-select: none; -webkit-user-select: none; touch-action: none; }
+.jg-bg { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; object-fit: cover; filter: brightness(.4) saturate(.7) sepia(.2); }
+.jg-dim { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 62% at 50% 52%, rgba(201,164,92,.1), rgba(42,29,22,.3) 55%, rgba(13,11,10,.85) 100%); }
+
+.jg-world { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 800px 466px;
+  transition: transform 1.1s cubic-bezier(.6,0,.25,1); }
+.jg-base { position: absolute; filter: drop-shadow(0 22px 26px rgba(0,0,0,.75)); pointer-events: none; }
+.jg-base canvas, .jg-full canvas, .jg-sweep canvas, .jg-goldlit canvas, .jg-in canvas { display: block; }
+.jg-cells { position: absolute; width: 600px; height: 600px; pointer-events: none; }
+.jg-pieces { position: absolute; left: 0; top: 0; z-index: 3; }
+.jg-top { position: absolute; width: 600px; height: 600px; pointer-events: none; z-index: 4; }
+
+/* 格子：悬停描一下；放错发红；提示时闪金 */
+.jg-cell { position: absolute; width: 200px; height: 200px; box-sizing: border-box; border-radius: 4px; }
+.jg-cell.over { box-shadow: inset 0 0 0 2px rgba(240,207,128,.55), inset 0 0 26px rgba(240,207,128,.18); }
+.jg-cell.bad { animation: jgCellBad .5s ease-out; }
+@keyframes jgCellBad { 0%, 60% { box-shadow: inset 0 0 0 3px rgba(232,90,70,.9), inset 0 0 34px rgba(184,50,42,.45); } 100% { box-shadow: none; } }
+.jg-cell.hint { animation: jgHint .63s ease-in-out 3; }
+
+/* 铜片 */
+.jg-pc { position: absolute; left: 0; top: 0; width: 200px; height: 200px; pointer-events: none; will-change: transform; }
+.jg-pc.anim { transition: transform .24s cubic-bezier(.3,.7,.3,1.15); }
+.jg-in { position: relative; width: 200px; height: 200px; pointer-events: auto; cursor: grab; border-radius: 4px;
+  transition: transform .22s ease-out, filter .2s; filter: drop-shadow(5px 9px 4px rgba(0,0,0,.6)); }
+.jg-in::after { content: ''; position: absolute; inset: 0; border-radius: 4px; pointer-events: none; }
+.jg-pc.drag .jg-in { cursor: grabbing; filter: drop-shadow(14px 22px 10px rgba(0,0,0,.6)) brightness(1.06); }
+.jg-pc.placed .jg-in { cursor: default; pointer-events: none; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.55)); }
+/* 放对：边缘亮一下 */
+.jg-in.snap::after { animation: jgSnap .7s ease-out; }
+@keyframes jgSnap { 0% { box-shadow: inset 0 0 0 3px #fff2c8, inset 0 0 30px rgba(240,207,128,.8), 0 0 26px rgba(240,207,128,.9); }
+  100% { box-shadow: inset 0 0 0 3px rgba(240,207,128,0), 0 0 0 rgba(240,207,128,0); } }
+/* 放错：摇一摇，边缘发红 */
+.jg-in.bad { animation: jgShake .42s ease-in-out; }
+.jg-in.bad::after { box-shadow: inset 0 0 0 3px rgba(232,90,70,.95), inset 0 0 26px rgba(184,50,42,.55), 0 0 18px rgba(184,50,42,.7); }
+@keyframes jgShake { 0%, 100% { translate: 0 0; } 18% { translate: -9px 0; } 36% { translate: 8px 0; } 54% { translate: -6px 0; } 72% { translate: 4px 0; } }
+/* 提示：铜片和它的格子一起闪 */
+.jg-in.hint::after { animation: jgHint .63s ease-in-out 3; }
+@keyframes jgHint { 50% { box-shadow: inset 0 0 0 3px rgba(255,236,180,.95), inset 0 0 30px rgba(240,207,128,.5), 0 0 24px rgba(240,207,128,.85); } }
+
+/* 收尾：接缝消失 → 金光流过 → 退到左边浮出注 → 盖印 */
+.jg-full, .jg-goldlit, .jg-sweep { position: absolute; left: 0; top: 0; opacity: 0; }
+.mini-jigsaw.p1 .jg-full { opacity: 1; transition: opacity .6s; }
+.jg-sweep { mix-blend-mode: screen; opacity: 1; }
+.jg-goldlit { mix-blend-mode: screen; }
+.mini-jigsaw.p2 .jg-goldlit { opacity: .55; transition: opacity 1.2s .7s; }
+.mini-jigsaw.p3 .jg-world { transform: translate(-250px, 14px) scale(.86); }
+
+.jg-note { position: absolute; left: 920px; top: 262px; width: 600px; text-align: center; opacity: 0; transform: translateY(18px);
+  transition: opacity 1s .35s, transform 1s .35s; pointer-events: none; }
+.mini-jigsaw.p3 .jg-note { opacity: 1; transform: none; }
+.jg-note-ch { font-family: var(--kai); font-size: 104px; letter-spacing: 16px; line-height: 1; color: #f0cf80;
+  text-shadow: 0 0 30px rgba(201,164,92,.75), 0 0 6px rgba(201,164,92,.6); }
+.jg-note-t { margin-top: 34px; font-family: var(--kai); font-size: 34px; letter-spacing: 5px; color: var(--paper); text-shadow: 0 0 10px #000; }
+.jg-note-card { display: inline-block; margin-top: 40px; padding: 6px 20px; font-size: 22px; letter-spacing: 4px; color: var(--paper);
+  background: rgba(42,29,22,.92); border: 1px solid var(--gold); box-shadow: 0 0 0 4px rgba(13,11,10,.6); }
+
+.jg-seal { position: absolute; right: -30px; bottom: -30px; width: 96px; height: 96px; background: var(--red); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 4px var(--red), inset 0 0 0 6px #efe3cc;
+  opacity: 0; transform: scale(2.4) rotate(-14deg); }
+.jg-seal span { writing-mode: vertical-rl; font-family: var(--serif); font-weight: bold; font-size: 38px; color: #efe3cc; letter-spacing: 2px; line-height: 1; }
+.mini-jigsaw.p4 .jg-seal { animation: jgSeal .38s cubic-bezier(.3,0,.4,1.4) forwards; }
+@keyframes jgSeal { 0% { opacity: 0; transform: scale(2.4) rotate(-14deg); } 70% { opacity: .95; transform: scale(.94) rotate(-6deg); } 100% { opacity: .92; transform: scale(1) rotate(-6deg); } }
+
+/* 右上角计数 */
+.jg-count { position: absolute; right: 40px; top: 40px; padding: 10px 22px; font-family: var(--kai); font-size: 24px; letter-spacing: 3px;
+  color: var(--paper); background: rgba(13,11,10,.78); border: 1px solid var(--ochre); box-shadow: 0 0 0 3px rgba(13,11,10,.45);
+  pointer-events: none; white-space: nowrap; transition: opacity .5s; }
+.jg-count b { display: inline-block; min-width: 1.2em; text-align: center; font-family: var(--serif); font-size: 32px; color: var(--gold); margin: 0 4px; }
+.mini-jigsaw.p3 .jg-count { opacity: 0; }

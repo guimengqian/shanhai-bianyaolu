@@ -1,0 +1,118 @@
+/* 过场动画 */
+.cine { position: absolute; inset: 0; z-index: 60; overflow: hidden; background: #060504; cursor: default; animation: fadein .4s; }
+.cine.out { transition: opacity .5s; opacity: 0; }
+.cn-cam { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; will-change: transform; }
+.cn-world { position: absolute; inset: 0; }
+.cn-fx { position: absolute; inset: 0; pointer-events: none; }
+.cn-obj { position: absolute; left: 0; top: 0; pointer-events: none; }
+.cn-bg { position: absolute; }
+.cn-glow { position: absolute; border-radius: 50%; mix-blend-mode: screen; pointer-events: none; }
+.cn-glow.flicker { animation: cnFlick 2.3s infinite; }
+@keyframes cnFlick { 0%,100% { filter: brightness(1); } 23% { filter: brightness(.82); } 47% { filter: brightness(1.08); } 71% { filter: brightness(.9); } }
+.cn-ink { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; pointer-events: none; filter: blur(3px); }
+.cn-over { position: absolute; inset: 0; pointer-events: none; }
+.cn-tint { position: absolute; inset: 0; pointer-events: none; }
+.cn-vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.75) 100%); }
+.cn-bar { position: absolute; left: 0; right: 0; height: 0; background: #000; transition: height .9s cubic-bezier(.3,.8,.3,1); z-index: 3; }
+.cn-bar.t { top: 0; } .cn-bar.b { bottom: 0; }
+.cine.bars .cn-bar { height: 78px; }
+.cine.blackout::after { content: ''; position: absolute; inset: 0; background: #000; z-index: 4; animation: cnBo var(--bo, .5s) forwards; }
+@keyframes cnBo { from { opacity: 0; } to { opacity: 1; } }
+.cn-cap { position: absolute; left: 0; right: 0; bottom: 98px; z-index: 5; text-align: center; font-family: var(--kai); font-size: 36px; letter-spacing: 6px; color: var(--paper);
+  text-shadow: 0 0 12px #000, 0 0 4px #000; opacity: 0; transform: translateY(10px); transition: opacity .6s, transform .6s; pointer-events: none; }
+.cn-cap.on { opacity: 1; transform: none; }
+.cn-title { position: absolute; right: 170px; top: 135px; max-height: 650px; z-index: 5; writing-mode: vertical-rl; opacity: 0; transition: opacity 1s, letter-spacing 1.6s; letter-spacing: 2px; pointer-events: none; }
+.cn-title.on { opacity: 1; letter-spacing: 12px; }
+.cn-title b { display: block; font-family: var(--kai); font-size: 64px; color: var(--paper); text-shadow: 0 0 20px rgba(0,0,0,.9); font-weight: normal; white-space: nowrap; }
+.cn-title small { display: block; font-size: 22px; color: var(--gold); margin-right: 22px; margin-top: 10px; letter-spacing: 6px; text-shadow: 0 0 12px rgba(0,0,0,.95); white-space: nowrap; }
+.cn-shadow { filter: brightness(0) drop-shadow(0 0 14px rgba(95,160,138,.95)) drop-shadow(0 0 40px rgba(95,160,138,.5)); }
+.cn-dot { width: 18px; height: 18px; border-radius: 50%; background: #dff5ec; box-shadow: 0 0 20px 8px rgba(120,210,180,.85); }
+.cn-baize { filter: brightness(.7) contrast(1.1); -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 40%, transparent 72%); mask-image: radial-gradient(ellipse at 50% 45%, #000 40%, transparent 72%); }
+.cn-fig { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.cn-fig { filter: brightness(.1) saturate(0) drop-shadow(-3px 0 2px rgba(255,190,100,.55)) drop-shadow(0 0 10px rgba(255,170,80,.25)); }
+.cn-skip { position: absolute; right: 40px; top: 24px; z-index: 6; font-size: 16px; color: rgba(239,227,204,.78); letter-spacing: 3px; opacity: 0; transition: opacity .3s; display: flex; align-items: center; gap: 8px; }
+.cn-skip.show { opacity: 1; }
+.cn-skip i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(239,227,204,.4); }
+.cn-skip.hold i { border-color: var(--gold); animation: cnHold .8s linear forwards; }
+@keyframes cnHold { from { box-shadow: inset 0 0 0 0 var(--gold); } to { box-shadow: inset 0 0 0 9px var(--gold); } }
+/* 动画文字：竖排，一字一字由墨洇出 */
+.cn-texts { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.cn-vtext { position: absolute; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--kai); font-size: 44px; letter-spacing: 10px; color: var(--paper); text-shadow: 0 0 16px rgba(0,0,0,.95), 0 0 4px #000; }
+.cn-vtext.big { font-size: 96px; letter-spacing: 22px; }
+.cn-vtext.red { color: #f0c9b8; text-shadow: 0 0 24px rgba(184,50,42,.9), 0 0 6px #000; }
+.cn-vtext span { display: inline-block; opacity: 0; animation: cnInk .7s ease-out forwards; }
+@keyframes cnInk { 0% { opacity: 0; filter: blur(10px); transform: scale(1.35); } 60% { opacity: 1; filter: blur(1px); } 100% { opacity: 1; filter: none; transform: none; } }
+.cn-seal { display: inline-block; font-style: normal; margin-top: 18px; padding: 6px 4px; font-size: 26px; letter-spacing: 0; color: #f6e6c8; background: var(--red); border: 3px solid #f3c6b8;
+  opacity: 0; animation: cnSeal .45s cubic-bezier(.2,1.6,.4,1) forwards; }
+@keyframes cnSeal { from { opacity: 0; transform: scale(2.4) rotate(-12deg); } to { opacity: 1; transform: rotate(-4deg); } }
+.cn-fig2 { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transition: opacity .8s; }
+.cn-fig2.sil { filter: brightness(.08) saturate(0) drop-shadow(0 0 10px rgba(255,170,80,.35)); }
+.cn-fig2.ghost { filter: drop-shadow(0 0 14px rgba(95,160,138,.9)) brightness(.9); }
+.cn-cap { max-width: 1300px; margin: 0 auto; line-height: 1.5; }
+.cn-obj.cn-ghost { filter: drop-shadow(0 0 16px rgba(220,240,235,.8)) brightness(1.05); opacity: .9; }
+
+/* 序章异兽出逃：剪影带亮边和翠光，压在墨上也看得清 */
+.cn-shadow.bright { filter: brightness(.22) saturate(.6) drop-shadow(0 0 2px rgba(225,255,240,.95)) drop-shadow(0 0 10px rgba(140,230,190,.95)) drop-shadow(0 0 34px rgba(95,200,160,.75)); }
+
+/* 手机横屏：过场字幕、跳过提示、卷题副标放大 */
+body.small .cn-cap { font-size: 46px; bottom: 92px; }
+body.small .cn-skip { font-size: 30px; right: 44px; top: 24px; }
+body.small .cn-skip i { width: 26px; height: 26px; }
+body.small .cn-title small { font-size: 28px; }
+
+/* 播放控制条：像视频一样暂停 / 上一段 / 下一段 / 拖进度条跳段。点一下画面呼出，3 秒不动自动收起，暂停时常驻 */
+.cn-ctl { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; z-index: 8; display: flex; align-items: center; gap: 14px; padding: 0 34px;
+  background: linear-gradient(transparent, rgba(0,0,0,.55) 40%); opacity: 0; pointer-events: none; transition: opacity .35s; }
+.cine.ctl .cn-ctl, .cine.paused .cn-ctl { opacity: 1; pointer-events: auto; }
+.cn-ctl button { flex: none; height: 46px; min-width: 56px; padding: 0 12px; font-size: 18px; letter-spacing: 1px; color: var(--paper); background: rgba(20,16,12,.7);
+  border: 1px solid rgba(201,162,90,.55); border-radius: 6px; cursor: pointer; font-family: var(--kai); }
+.cn-ctl button:hover { border-color: var(--gold); color: #fff3d6; }
+.cn-ctl .cc-skip { margin-left: 4px; }
+.cc-bar { position: relative; flex: 1; height: 46px; display: flex; align-items: center; gap: 4px; cursor: pointer; touch-action: none; }
+.cc-seg { position: relative; height: 10px; background: rgba(239,227,204,.22); border-radius: 3px; overflow: hidden; transition: height .2s; }
+.cc-seg i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--gold); }
+.cc-seg.cur { height: 16px; background: rgba(239,227,204,.36); }
+.cc-bar:hover .cc-seg { height: 16px; }
+.cc-tip { position: absolute; bottom: 52px; transform: translateX(-50%); padding: 6px 14px; font-family: var(--kai); font-size: 22px; white-space: nowrap; color: #2a1d16;
+  background: #f3e1b4; border: 2px solid var(--gold); border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.cc-tip.on { opacity: 1; }
+.cc-lab { flex: none; min-width: 210px; font-family: var(--kai); font-size: 20px; letter-spacing: 2px; color: rgba(239,227,204,.9); white-space: nowrap; }
+.cine.ctl .cn-cap, .cine.paused .cn-cap { bottom: 112px; }
+.cn-paused { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 7; display: none; flex-direction: column; align-items: center; gap: 14px;
+  color: var(--paper); font-family: var(--kai); font-size: 24px; letter-spacing: 4px; text-shadow: 0 0 10px #000; cursor: pointer; }
+.cn-paused b { width: 110px; height: 110px; line-height: 110px; text-align: center; font-size: 46px; border-radius: 50%; background: rgba(0,0,0,.5); border: 2px solid rgba(201,162,90,.8); padding-left: 8px; box-sizing: border-box; }
+.cine.paused .cn-paused { display: flex; }
+.cine.paused *, .cine.paused::after { animation-play-state: paused !important; }
+.cine.paused .cn-paused, .cine.paused .cn-paused * { animation-play-state: running !important; }
+/* 跳段时的快进：不过渡、不放动画，瞬间到位 */
+.cine.ff *, .cine.ff::after { transition: none !important; animation-duration: 1ms !important; animation-delay: 0s !important; }
+
+/* 手机：按钮和进度条放大，手指好点 */
+body.small .cn-ctl { height: 130px; gap: 18px; padding: 0 30px; }
+body.small .cn-ctl button { height: 92px; min-width: 110px; font-size: 32px; }
+body.small .cc-bar { height: 92px; }
+body.small .cc-seg { height: 18px; } body.small .cc-seg.cur { height: 28px; }
+body.small .cc-tip { font-size: 36px; bottom: 96px; }
+body.small .cc-lab { font-size: 30px; min-width: 280px; }
+body.small .cine.ctl .cn-cap, body.small .cine.paused .cn-cap { bottom: 150px; }
+body.small .cn-paused { font-size: 38px; } body.small .cn-paused b { width: 170px; height: 170px; line-height: 170px; font-size: 70px; }
+
+/* ───────── 尾声：从故事里站出来对玩家说的话 ─────────
+ * 和戏里的竖排墨字刻意不同：横排、居中、朴素，提示说话的已经不是戏里的人 */
+.cn-coda { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; width: 1180px; display: none; flex-direction: column; align-items: center; gap: 24px;
+  text-align: center; pointer-events: none; transition: opacity .6s; }
+.cn-coda.on { display: flex; }
+.cn-coda.out { opacity: 0; }
+.cn-coda p { margin: 0; font-family: var(--kai); font-size: 38px; line-height: 1.7; letter-spacing: 4px; color: #efe6d2; text-shadow: 0 0 18px rgba(0,0,0,.95), 0 0 4px #000;
+  opacity: 0; transform: translateY(12px); transition: opacity .7s ease-out, transform .7s ease-out; }
+.cn-coda p.in { opacity: 1; transform: none; }
+.cn-coda.quote p:nth-child(2) { font-size: 30px; color: #c9b58c; letter-spacing: 2px; }
+.cn-coda.big p { font-size: 50px; letter-spacing: 8px; color: #fff6e2; }
+.cn-coda.big p:not(:first-child) { font-size: 38px; letter-spacing: 5px; color: #efe6d2; }
+/* 尾声第一遍：不出控制条，也不出"长按跳过" */
+.cine.locked .cn-skip { display: none; }
+body.small .cn-coda { width: 1420px; gap: 30px; }
+body.small .cn-coda p { font-size: 46px; }
+body.small .cn-coda.quote p:nth-child(2) { font-size: 38px; }
+body.small .cn-coda.big p { font-size: 62px; }
+body.small .cn-coda.big p:not(:first-child) { font-size: 48px; }

@@ -1,0 +1,101 @@
+{
+  "layers": [
+    {
+      "name": "sky",
+      "depth": 0.06
+    },
+    {
+      "name": "far",
+      "depth": 0.25,
+      "blur": 1.4
+    },
+    {
+      "fog": true,
+      "depth": 0.35,
+      "top": 330,
+      "height": 260,
+      "color": "#4a5e70",
+      "opacity": 0.3,
+      "speed": 10,
+      "seed": 3
+    },
+    {
+      "name": "mid",
+      "depth": 0.55,
+      "blur": 0.6
+    },
+    {
+      "fog": true,
+      "depth": 0.7,
+      "top": 520,
+      "height": 220,
+      "color": "#3f6f62",
+      "opacity": 0.3,
+      "speed": 16,
+      "seed": 5
+    },
+    {
+      "name": "main",
+      "depth": 1
+    },
+    {
+      "fog": true,
+      "depth": 1.05,
+      "top": 650,
+      "height": 200,
+      "color": "#5fa08a",
+      "opacity": 0.22,
+      "speed": 20,
+      "seed": 8
+    },
+    {
+      "name": "front",
+      "depth": 1.8,
+      "blur": 3,
+      "front": true
+    }
+  ],
+  "glows": [
+    {
+      "x": 215,
+      "y": 118,
+      "r": 200,
+      "color": "#dfe6ea",
+      "opacity": 0.35,
+      "flicker": 0,
+      "depth": 0.06
+    },
+    {
+      "x": 790,
+      "y": 690,
+      "r": 230,
+      "color": "#5fa08a",
+      "opacity": 0.3,
+      "flicker": 0,
+      "depth": 1
+    },
+    {
+      "x": 790,
+      "y": 740,
+      "r": 160,
+      "color": "#7fc0a8",
+      "opacity": 0.18,
+      "flicker": 0,
+      "depth": 1
+    }
+  ],
+  "rays": [
+    {
+      "x": 215,
+      "y": 118,
+      "angle": 100,
+      "spread": 18,
+      "length": 1500,
+      "color": "#a9bccb",
+      "opacity": 0.09,
+      "depth": 0.2
+    }
+  ],
+  "vignette": 1,
+  "grain": 0.14
+}

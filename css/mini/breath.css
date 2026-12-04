@@ -1,0 +1,84 @@
+/* 小游戏 · 屏息藏身 */
+.mini-breath { background: #0d0b0a; cursor: default; touch-action: none; }
+.mini-breath.out { transition: opacity .4s; opacity: 0; }
+.mini-breath-world { position: absolute; inset: 0; }
+.mini-breath-world > * { position: absolute; pointer-events: none; }
+.mini-breath-bg { left: 0; top: 0; width: 1600px; height: 900px; filter: brightness(.36) saturate(.62); z-index: 0; }
+
+/* 洞里幽幽的铜绿光 */
+.mini-breath-cave { left: 590px; top: 380px; width: 400px; height: 460px; z-index: 2;
+  background: radial-gradient(ellipse 50% 50% at 50% 58%, rgba(95,160,138,.42), rgba(46,90,78,.16) 52%, rgba(0,0,0,0) 74%); mix-blend-mode: screen; }
+
+/* 狍鸮：黑剪影 + 青铜边光，腋下两点金色眼光 */
+.mini-breath-beast { left: 0; top: 0; width: 640px; height: 640px; transform-origin: 50% 100%; z-index: 4; opacity: 0; --eye: .6; }
+.mini-breath-beast img { width: 640px; height: 640px; display: block;
+  filter: brightness(0) drop-shadow(0 0 2px rgba(95,160,138,.9)) drop-shadow(0 0 16px rgba(95,160,138,.4)); }
+.mini-breath-beast i { position: absolute; top: 61%; width: 4%; height: 2.4%; margin: -1.2% 0 0 -2%; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, #fff3c4, #f4d77a 45%, #c9a45c); opacity: var(--eye);
+  box-shadow: 0 0 calc(6px + var(--eye) * 10px) calc(2px + var(--eye) * 5px) rgba(244,215,122,.75), 0 0 34px 12px rgba(201,164,92,calc(var(--eye) * .45));
+  animation: mbr-blink 4.2s infinite; }
+.mini-breath-beast i.l { left: 31%; } .mini-breath-beast i.r { left: 69%; animation-delay: .06s; }
+@keyframes mbr-blink { 0%,47%,53%,100% { transform: scaleY(1); } 50% { transform: scaleY(.12); } }
+.mini-breath-beast.front { z-index: 7; }
+.mini-breath-beast.flee { z-index: 2; }
+
+/* 前景岩石与手 */
+.mini-breath-rock { left: 0; top: 0; z-index: 6; overflow: visible; }
+.mini-breath-hand, .mini-breath-brush { transform-box: view-box; }
+.mini-breath-fingers { transition: filter .3s; }
+.mini-breath.hold .mini-breath-fingers { filter: brightness(1.18) saturate(.7); }
+
+/* 呵出的白汽 */
+.mini-breath-puffs { inset: 0; z-index: 8; }
+.mini-breath-puffs i { position: absolute; width: 60px; height: 44px; margin: -22px 0 0 -30px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(223,230,234,.5), rgba(223,230,234,.18) 50%, rgba(223,230,234,0) 72%);
+  filter: blur(3px); animation: mbr-puff 2.4s ease-out forwards; }
+@keyframes mbr-puff {
+  0% { opacity: 0; transform: translate(0,0) scale(calc(var(--s) * .4)); }
+  15% { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(calc(var(--s) * 2.4)); } }
+
+/* 月白闪光：九尾之影张开的一瞬，岩壁被照亮，影子才看得见 */
+.mini-breath-moon { inset: 0; z-index: 1; opacity: 0;
+  background: radial-gradient(ellipse 60% 70% at 30% 55%, rgba(223,230,234,.95), rgba(223,230,234,.5) 45%, rgba(47,111,126,.18) 80%, rgba(0,0,0,0)); }
+.mini-breath.fox .mini-breath-moon { animation: mbr-moon 3.2s ease-out forwards; }
+@keyframes mbr-moon { 0% { opacity: 0; } 8% { opacity: 1; } 40% { opacity: .55; } 100% { opacity: .18; } }
+.mini-breath-fox { left: -80px; top: 30px; width: 1000px; height: 1000px; z-index: 3; opacity: 0; transform-origin: 50% 66%;
+  filter: drop-shadow(0 0 3px rgba(223,230,234,.9)) drop-shadow(0 0 28px rgba(223,230,234,.45)); }
+.mini-breath.fox .mini-breath-fox { animation: mbr-fox 3.2s cubic-bezier(.2,.9,.3,1) forwards; }
+@keyframes mbr-fox {
+  0% { opacity: 0; transform: scale(.55); clip-path: circle(10% at 50% 62%); }
+  12% { opacity: 1; transform: scale(1.06); clip-path: circle(75% at 50% 62%); }
+  24% { transform: scale(1); }
+  70% { opacity: .95; }
+  100% { opacity: .55; transform: scale(1.02); clip-path: circle(75% at 50% 62%); } }
+
+/* 四周压暗；--r 是还看得清的那一圈 */
+.mini-breath-vig { position: absolute; inset: 0; pointer-events: none; z-index: 20; opacity: .4; --r: 60%;
+  background: radial-gradient(ellipse 72% 78% at 52% 50%, rgba(0,0,0,0) var(--r), rgba(5,4,4,.85) calc(var(--r) + 22%), #050404 100%); }
+/* 被听见：边缘一闪朱红 */
+.mini-breath-hurt { position: absolute; inset: 0; pointer-events: none; z-index: 21; opacity: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(0,0,0,0) 50%, rgba(184,50,42,.55) 100%); }
+.mini-breath-hurt.on { animation: mbr-hurt 1.2s ease-out; }
+@keyframes mbr-hurt { 0% { opacity: 0; } 10% { opacity: 1; } 100% { opacity: 0; } }
+
+.mini-breath-world.shake { animation: mbr-shake .7s cubic-bezier(.36,.07,.19,.97); }
+@keyframes mbr-shake { 0%,100% { transform: none; } 10% { transform: translate(-16px,8px); } 22% { transform: translate(14px,-10px); }
+  36% { transform: translate(-10px,-6px); } 52% { transform: translate(8px,6px); } 70% { transform: translate(-4px,2px); } 86% { transform: translate(2px,-2px); } }
+
+/* 气：宣纸团上一圈墨 */
+.mini-breath-qi { position: absolute; left: 70px; top: 650px; width: 200px; height: 200px; z-index: 30; pointer-events: none;
+  filter: brightness(.82) drop-shadow(0 6px 14px rgba(0,0,0,.7)); transition: filter .3s; }
+.mini-breath-qi svg { position: absolute; inset: 0; }
+.mini-breath-qi .trk { fill: none; stroke: rgba(26,20,20,.14); stroke-width: 14; }
+.mini-breath-qi .arc { fill: none; stroke: #1a1414; stroke-width: 14; stroke-linecap: round; transition: stroke .4s; }
+.mini-breath-qi span { position: absolute; left: 0; right: 0; top: 0; line-height: 200px; text-align: center; font-family: var(--kai);
+  font-size: 58px; color: #1a1414; text-shadow: 0 1px 0 rgba(239,227,204,.4); }
+.mini-breath.hold .mini-breath-qi { filter: brightness(.92) drop-shadow(0 6px 14px rgba(0,0,0,.7)) drop-shadow(0 0 12px rgba(201,164,92,.45)); }
+.mini-breath-qi.low .arc { stroke: #6e2018; }
+.mini-breath-qi.low span { color: #8e2219; }
+.mini-breath.gasp .mini-breath-qi span { color: #b8322a; animation: mbr-gasp .5s ease-in-out infinite; }
+@keyframes mbr-gasp { 50% { transform: translateY(-3px) scale(1.06); } }
+
+.mini-breath .mini-title, .mini-breath .mini-sub { z-index: 40; }
+.mini-breath .mini-tip { z-index: 50; }

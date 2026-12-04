@@ -1,0 +1,207 @@
+/* 小游戏 · 叶子戏（酒令） */
+.mini-yezi { background: #0d0b0a; font-family: var(--kai); --od: 0; --sd: 0; --osw: 0; --ssw: 0; }
+.mini-yezi.out { transition: opacity .4s; opacity: 0; }
+.yz-world { position: absolute; inset: 0; transform-origin: 50% 70%; filter: blur(calc(var(--sd) * .55px)); transition: filter 1s; }
+.mini-yezi.sdrunk .yz-world { animation: yz-ssway 7s ease-in-out infinite; }
+@keyframes yz-ssway {
+  0%,100% { transform: rotate(calc(var(--ssw) * -.6deg)) translateX(calc(var(--ssw) * -8px)); }
+  50% { transform: rotate(calc(var(--ssw) * .6deg)) translateX(calc(var(--ssw) * 8px)); } }
+.mini-yezi.gulping .yz-world { filter: blur(calc(var(--sd) * .55px + 1px)) brightness(.8); }
+.mini-yezi.faint .yz-world { filter: blur(8px) brightness(.5); transition: filter 2s; }
+
+.yz-bg { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; filter: brightness(.5) saturate(.8) blur(2px); }
+.yz-forge { position: absolute; right: -200px; top: 120px; width: 700px; height: 700px; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(224,122,58,.28), rgba(224,122,58,0) 65%); animation: yz-flick 2.6s infinite; }
+
+/* 老冶 */
+.yz-opp { position: absolute; left: 580px; top: -20px; width: 440px; height: 587px; z-index: 3; transform-origin: 50% 85%; pointer-events: none;
+  animation: yz-osway 5.5s ease-in-out infinite; }
+@keyframes yz-osway {
+  0%,100% { transform: rotate(calc(var(--osw) * -1.4deg)) translateX(calc(var(--osw) * -6px)); }
+  50% { transform: rotate(calc(var(--osw) * 1.4deg)) translateX(calc(var(--osw) * 6px)); } }
+.yz-opp-in { position: absolute; inset: 0; transform-origin: 50% 60%; transition: transform .5s ease; }
+.yz-opp img { position: absolute; left: 0; top: 0; width: 440px; height: 587px;
+  filter: brightness(.9) saturate(calc(1 + var(--od) * .18)) sepia(calc(var(--od) * .07)) drop-shadow(14px 0 24px rgba(224,122,58,.25)); }
+.yz-over { position: absolute; left: 0; top: 0; overflow: visible; }
+.yz-blush { opacity: calc(var(--od) * .34); transition: opacity 1.2s; }
+.yz-opp.gulp .yz-opp-in { transform: rotate(-7deg) translateY(-10px); }
+.yz-opp.down { animation: none; transform: rotate(13deg) translate(40px, 112px); transition: transform 1.4s cubic-bezier(.5,0,.8,.6); }
+.yz-opp.down .yz-lidb { animation: none; }
+.yz-hands { transition: transform 1.2s cubic-bezier(.5,0,.8,.6); }
+.mini-yezi.oppdown .yz-hands { transform: translateY(26px); }
+.mini-yezi.oppdown .yz-hand.l { transform: translate(-40px, 8px) rotate(-6deg); }
+.mini-yezi.oppdown .yz-hand.r { transform: translate(50px, 4px) rotate(8deg); }
+/* 醉了：眼皮发沉，时不时闭一下 */
+.mini-yezi.odrunk .yz-lidb { animation: yz-blink 3.4s infinite; }
+@keyframes yz-blink { 0%,88%,100% { transform: none; } 92% { transform: translateY(16px); } }
+
+/* 破绽 */
+.yz-glance { opacity: 0; }
+.mini-yezi.tell-glance .yz-glance { opacity: 1; }
+.mini-yezi.tell-glance .yz-pup { animation: yz-pup 1.5s ease-in-out; }
+@keyframes yz-pup { 0% { transform: none; } 15%,45% { transform: translate(-15px, 2px); } 58% { transform: none; } 72%,90% { transform: translate(-13px, 2px); } 100% { transform: none; } }
+.mini-yezi.tell-glance .yz-opp-in { animation: yz-headturn 1.5s ease-in-out; }
+@keyframes yz-headturn { 0%,100% { transform: none; } 20%,45% { transform: translateX(-6px) rotate(-2.5deg); } 72%,88% { transform: translateX(-4px) rotate(-1.5deg); } }
+.yz-drop { opacity: 0; }
+.mini-yezi.tell-sweat .yz-drop { animation: yz-drop 1.5s ease-in forwards; }
+.mini-yezi.tell-sweat .yz-drop.d2 { animation-delay: .12s; }
+.mini-yezi.tell-sweat .yz-drop.d3 { animation-delay: .22s; }
+.mini-yezi.tell-sweat .yz-drop.d4 { animation-delay: .06s; }
+@keyframes yz-drop { 0% { opacity: 0; transform: translateY(-4px); } 15% { opacity: 1; } 55% { opacity: 1; transform: translateY(14px); } 100% { opacity: 0; transform: translateY(40px); } }
+.yz-wipe { opacity: 0; transform: translateX(420px); }
+.mini-yezi.tell-sweat .yz-wipe { animation: yz-wipe 1.5s ease-in-out; }
+@keyframes yz-wipe {
+  0% { opacity: 0; transform: translateX(420px) translateY(30px); } 12% { opacity: 1; }
+  40% { transform: translateX(-60px) translateY(4px); } 60% { transform: translateX(90px); }
+  85% { opacity: 1; transform: translateX(-30px); } 100% { opacity: 0; transform: translateX(420px) translateY(30px); } }
+
+/* 桌、手 */
+.yz-table { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; }
+.yz-hands { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; overflow: visible; }
+.yz-rubmarks { opacity: 0; }
+.mini-yezi.tell-rub .yz-hand.l { animation: yz-rubl .25s ease-in-out 6 alternate; }
+.mini-yezi.tell-rub .yz-hand.r { animation: yz-rubr .25s ease-in-out 6 alternate; }
+.mini-yezi.tell-rub .yz-rubmarks { animation: yz-marks .5s ease-in-out 3; }
+@keyframes yz-rubl { from { transform: translate(-6px, -30px); } to { transform: translate(26px, -38px); } }
+@keyframes yz-rubr { from { transform: translate(6px, -30px); } to { transform: translate(-26px, -38px); } }
+@keyframes yz-marks { 0%,100% { opacity: 0; } 50% { opacity: .8; } }
+
+/* 牌 */
+.yz-cards { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.yz-card { position: absolute; left: 0; top: 0; width: 100px; height: 240px; transform-origin: 50% 50%; perspective: 900px; pointer-events: auto;
+  transition: transform .5s cubic-bezier(.3,.8,.3,1), filter .3s, opacity .5s; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+.yz-card.nt, .yz-card.nt .in { transition: none; }
+.yz-card .in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .45s ease; }
+.yz-card.down .in { transform: rotateY(180deg); }
+.yz-card .fc { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.yz-card .back { transform: rotateY(180deg); }
+.yz-card svg { display: block; }
+.yz-card.mine { cursor: pointer; }
+.mini-yezi.myturn .yz-card.mine:hover { filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)) brightness(1.1); }
+.yz-card.sel { filter: drop-shadow(0 0 6px rgba(246,217,142,.95)) drop-shadow(0 0 16px rgba(201,164,92,.7)) drop-shadow(0 10px 10px rgba(0,0,0,.6)); }
+.yz-card.old { filter: brightness(.55) drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+.yz-card.gone { opacity: 0; }
+.yz-card.lie::after, .yz-card.truth::after { position: absolute; right: -14px; top: -16px; width: 50px; height: 50px; line-height: 46px; text-align: center;
+  font-family: var(--kai); font-size: 34px; color: var(--paper); border: 2px solid #f3c6b8; transform: rotate(-12deg); animation: yz-stamp .3s ease-out; }
+.yz-card.lie::after { content: '假'; background: var(--red); }
+.yz-card.truth::after { content: '真'; background: var(--cyan); border-color: #a9d0d6; }
+.yz-card.lie { filter: drop-shadow(0 0 10px rgba(184,50,42,.95)) drop-shadow(0 8px 10px rgba(0,0,0,.6)); }
+@keyframes yz-stamp { from { transform: rotate(-12deg) scale(2.2); opacity: 0; } to { transform: rotate(-12deg) scale(1); opacity: 1; } }
+
+/* 桌上的物件 */
+.yz-props { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.yz-lamp { position: absolute; left: 150px; top: 318px; }
+.yz-flame { transform-origin: 100px 74px; animation: yz-flame 1.3s ease-in-out infinite alternate; }
+@keyframes yz-flame { 0% { transform: scale(1, 1) rotate(-2deg); } 50% { transform: scale(.94, 1.08) rotate(3deg); } 100% { transform: scale(1.04, .94) rotate(-1deg); } }
+.yz-glow { position: absolute; left: -50px; top: 44px; width: 600px; height: 600px; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(246,217,142,.32), rgba(201,164,92,.12) 35%, rgba(201,164,92,0) 65%); animation: yz-flick 1.9s infinite; }
+@keyframes yz-flick { 0%,100% { opacity: .9; } 30% { opacity: .75; } 55% { opacity: 1; } 80% { opacity: .82; } }
+
+.yz-ling { position: absolute; left: 50px; top: 520px; width: 340px; height: 172px; display: flex; align-items: center; gap: 22px; padding: 0 22px;
+  background: linear-gradient(180deg, rgba(42,29,22,.92), rgba(26,20,20,.92)); border: 1px solid var(--ochre); box-shadow: 0 8px 18px rgba(0,0,0,.6); box-sizing: border-box; }
+.yz-lingcard { position: relative; flex: none; width: 60px; height: 144px; perspective: 600px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+.yz-lingcard .in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .35s ease; }
+.yz-lingcard.down .in { transform: rotateY(180deg); }
+.yz-lingcard .fc { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.yz-lingcard .back { transform: rotateY(180deg); }
+.yz-lingcard svg { width: 60px; height: 144px; display: block; }
+.yz-lingtxt { display: flex; flex-direction: column; gap: 4px; }
+.yz-lingtxt small { font-size: 20px; color: var(--ochre2); letter-spacing: 6px; }
+.yz-lingtxt b { font-size: 54px; font-weight: normal; color: #f6d98e; letter-spacing: 6px; line-height: 1.1; text-shadow: 0 0 14px rgba(201,164,92,.5); }
+.yz-lingtxt span { font-size: 17px; color: #a9c4c4; }
+
+.yz-meter { position: absolute; display: flex; align-items: flex-end; flex-wrap: wrap; }
+.yz-meter label { width: 100%; font-size: 19px; color: var(--ochre2); letter-spacing: 3px; text-shadow: 0 0 6px #000; margin-bottom: 4px; }
+.yz-meter.opp { left: 1006px; top: 420px; width: 230px; gap: 8px; }
+.yz-meter.me { left: 56px; top: 728px; width: 340px; gap: 18px; }
+.yz-meter.me label { font-size: 22px; }
+.yz-bowl { position: relative; transition: transform .65s cubic-bezier(.4,.1,.3,1); filter: drop-shadow(0 5px 6px rgba(0,0,0,.6)); }
+.yz-bowl.opp { width: 64px; height: 45px; }
+.yz-bowl.me { width: 92px; height: 64px; }
+.yz-bowl.lift { z-index: 30; }
+.yz-bowl .emp { display: none; }
+.yz-bowl.empty .emp { display: inline; }
+.yz-bowl.empty .full { display: none; }
+.yz-bowl .wine { transition: opacity .6s; }
+.yz-bowl.drained .wine { opacity: 0; }
+
+/* 自己醉了：四周发暗发红 */
+.yz-sdvig { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: calc(var(--sd) * .3); transition: opacity 1s;
+  background: radial-gradient(ellipse 70% 70% at 50% 55%, rgba(0,0,0,0) 45%, rgba(110,32,24,.55) 85%, rgba(13,11,10,.9) 100%); }
+
+/* 界面 */
+.yz-head { position: absolute; left: 40px; top: 24px; z-index: 20; pointer-events: none; text-shadow: 0 0 10px #000, 0 0 4px #000; }
+.yz-head .t { font-family: var(--serif); font-size: 32px; letter-spacing: 10px; color: var(--paper); margin-bottom: 8px; }
+.yz-head p { margin: 4px 0 0; font-size: 20px; color: #d9cbb2; letter-spacing: 1px; }
+.yz-head p::before { content: '· '; color: var(--ochre2); }
+
+.yz-bubble { position: absolute; left: 990px; top: 130px; max-width: 470px; z-index: 30; padding: 16px 24px; font-size: 27px; line-height: 1.55;
+  background: var(--paper); color: #1a1414; border: 2px solid #2a1d16; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.6);
+  opacity: 0; transform: translateY(8px) scale(.96); transform-origin: 0 100%; transition: opacity .25s, transform .25s; pointer-events: none; }
+.yz-bubble::before { content: ''; position: absolute; left: -26px; bottom: 18px; border: 14px solid transparent; border-right: 22px solid #2a1d16; border-left: 0; }
+.yz-bubble::after { content: ''; position: absolute; left: -21px; bottom: 20px; border: 12px solid transparent; border-right: 20px solid var(--paper); border-left: 0; }
+.yz-bubble.on { opacity: 1; transform: none; pointer-events: auto; }
+.yz-bubble.yz-said { max-width: 520px; font-size: 29px; border-color: var(--red); box-shadow: 0 0 0 4px rgba(184,50,42,.35), 0 10px 26px rgba(0,0,0,.7); cursor: pointer; }
+.yz-bubble.yz-said::before { border-right-color: var(--red); }
+
+.yz-panel { position: absolute; left: 1244px; top: 520px; width: 320px; z-index: 20; }
+.yz-status { min-height: 120px; box-sizing: border-box; padding: 14px 18px; font-size: 23px; line-height: 1.55; color: var(--paper);
+  background: rgba(13,11,10,.82); border: 1px solid #6b4a33; }
+.yz-status em { font-style: normal; color: #f6d98e; }
+.yz-status b { font-weight: normal; color: var(--peach); }
+.yz-btn { display: block; width: 320px; height: 74px; margin-top: 14px; padding: 0; font-family: var(--kai); font-size: 32px; letter-spacing: 8px; }
+.yz-open { background: var(--red); border-color: #e07b70; }
+.yz-open:hover:not(:disabled) { background: #cc3b31; border-color: #f3c6b8; }
+.yz-open:not(:disabled) { animation: yz-openpulse 1.4s infinite; }
+@keyframes yz-openpulse { 0%,100% { box-shadow: 0 0 0 0 rgba(184,50,42,.0); } 50% { box-shadow: 0 0 0 6px rgba(184,50,42,.35); } }
+.yz-selhint { margin-top: 10px; font-size: 19px; color: #d9cbb2; min-height: 26px; text-shadow: 0 0 6px #000; }
+.yz-quit { position: absolute; right: 30px; top: 24px; z-index: 40; font-size: 18px; padding: 6px 16px; opacity: .85; }
+.yz-quit.ask { background: var(--red); border-color: #e07b70; opacity: 1; }
+
+.yz-banner { position: absolute; left: 50%; top: 316px; z-index: 35; transform: translateX(-50%) scale(.9); padding: 12px 46px 14px; text-align: center; white-space: nowrap;
+  background: rgba(13,11,10,.9); border-top: 2px solid var(--ochre); border-bottom: 2px solid var(--ochre); opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; }
+.yz-banner.on { opacity: 1; transform: translateX(-50%); }
+.yz-banner b { display: block; font-weight: normal; font-size: 46px; letter-spacing: 8px; color: #f6d98e; }
+.yz-banner span { display: block; font-size: 23px; color: #d9cbb2; margin-top: 2px; letter-spacing: 2px; }
+.yz-banner.lose b { color: var(--peach); }
+.yz-banner.win b { color: #f6d98e; }
+
+.yz-dark { position: absolute; inset: 0; z-index: 60; background: #050404; opacity: 0; pointer-events: none; transition: opacity 2s; }
+.mini-yezi.faint .yz-dark { opacity: .75; }
+
+/* 规则说明 */
+.yz-rules { position: absolute; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; background: rgba(5,4,4,.7); transition: opacity .3s; }
+.yz-rules.out { opacity: 0; }
+.yz-paper { width: 1080px; box-sizing: border-box; padding: 26px 56px 28px; background: var(--paper); color: #1a1414; border: 3px solid #2a1d16;
+  box-shadow: 0 0 0 8px rgba(138,90,59,.5), 0 20px 50px rgba(0,0,0,.8); text-align: left; }
+.yz-paper h2 { margin: 0 0 12px; text-align: center; font-family: var(--serif); font-size: 40px; letter-spacing: 14px; font-weight: normal; }
+.yz-paper h2::after { content: ''; display: block; width: 120px; height: 3px; margin: 8px auto 0; background: var(--red); }
+.yz-rcards { display: flex; align-items: center; gap: 20px; justify-content: center; }
+.yz-rc { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.yz-rc svg { width: 52px; height: 125px; display: block; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+.yz-rc b { font-weight: normal; font-size: 20px; }
+.yz-rcards p { margin: 0 0 0 18px; font-size: 22px; line-height: 1.6; color: #2a1d16; }
+.yz-paper em { font-style: normal; color: var(--red); }
+.yz-paper ol { margin: 12px 0 8px; padding-left: 34px; font-size: 23px; line-height: 1.62; }
+.yz-paper ol b { font-weight: normal; color: #6e2018; background: rgba(184,50,42,.1); padding: 0 3px; }
+.yz-rdemo { display: flex; align-items: center; justify-content: center; gap: 26px; margin: 4px 0 6px; }
+.yz-rdemo .st { display: flex; align-items: center; gap: 6px; }
+.yz-rdemo .c { position: relative; display: block; }
+.yz-rdemo .c svg { width: 40px; height: 96px; display: block; }
+.yz-rdemo .c.lie::after { content: '假'; position: absolute; right: -10px; top: -10px; width: 30px; height: 30px; line-height: 28px; text-align: center;
+  background: var(--red); color: var(--paper); font-size: 20px; transform: rotate(-12deg); }
+.yz-rdemo i { font-style: normal; font-size: 21px; color: #5a3a26; margin-left: 8px; }
+.yz-rdemo .ar { font-size: 28px; color: var(--paper); background: var(--red); padding: 4px 14px; letter-spacing: 4px; }
+.yz-tellnote { margin: 4px 0 12px; font-size: 21px; color: var(--cyan); text-align: center; }
+.yz-tellnote b { font-weight: normal; color: #1a1414; }
+.yz-ok { display: block; margin: 0 auto; font-size: 28px; padding: 12px 56px; letter-spacing: 10px; font-family: var(--kai); }
+
+/* 结局 */
+.yz-end { position: absolute; left: 50%; top: 50%; z-index: 90; width: 760px; transform: translate(-50%, -50%); padding: 36px 50px 34px; box-sizing: border-box; text-align: center;
+  background: rgba(13,11,10,.94); border: 1px solid var(--ochre2); box-shadow: 0 0 0 6px rgba(42,29,22,.8), 0 20px 50px #000; animation: fadein .6s; }
+.yz-end h2 { margin: 0 0 16px; font-family: var(--serif); font-weight: normal; font-size: 50px; letter-spacing: 14px; }
+.yz-end.win h2 { color: #f6d98e; }
+.yz-end.lose h2 { color: var(--peach); }
+.yz-end p { font-size: 26px; line-height: 1.7; color: #d9cbb2; margin: 0 0 24px; }
+.yz-end .btn { font-size: 26px; padding: 10px 40px; font-family: var(--kai); }
+.yz-hand { transform-box: fill-box; transform-origin: 50% 80%; }

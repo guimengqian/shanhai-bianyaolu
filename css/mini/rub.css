@@ -1,0 +1,92 @@
+/* 小游戏：拓爪印 */
+.mini-rub { background: #151b21; cursor: default; user-select: none; -webkit-user-select: none; touch-action: none; }
+.mini-rub.out { transition: opacity .4s; opacity: 0; }
+.mini-rub-bg { position: absolute; left: 0; top: 0; }
+.mini-rub-fx { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 6; }
+
+.mini-rub-paper { position: absolute; transform-origin: 0 0; transition: transform 1.1s cubic-bezier(.6,0,.25,1); cursor: none; z-index: 3; touch-action: none; }
+.mini-rub-paper canvas, .mini-rub-paper > svg { position: absolute; left: 0; top: 0; }
+.mini-rub-shadow { position: absolute; inset: 4px; box-shadow: 0 10px 30px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.2); border-radius: 3px; transition: box-shadow 1s; }
+.mini-rub-final { opacity: 0; }
+.mini-rub-over { pointer-events: none; overflow: visible; }
+.mini-rub-prog { stroke: var(--red); stroke-width: 2.4; stroke-linejoin: round; opacity: .85; transition: stroke-dashoffset .25s linear, opacity .6s; }
+.mini-rub-pebbles { left: -30px !important; top: -30px !important; pointer-events: none; overflow: visible; }
+.mini-rub-pebble { transition: transform .6s cubic-bezier(.5,-0.4,.7,1), opacity .5s; }
+.mini-rub-paper.blown .mini-rub-prog { opacity: 0; }
+
+/* 揭下拓片 */
+.mini-rub.p2 .mini-rub-paper { cursor: default; }
+.mini-rub.p2 .mini-rub-shadow { box-shadow: 0 30px 60px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.3); }
+.mini-rub.p2 .mini-rub-pebble { opacity: 0; transform: translateY(60px); }
+
+/* 叠到拓片上的图示 */
+.mini-rub-overlay { opacity: 0; transition: opacity .4s; }
+.mini-rub-overlay.on { opacity: 1; }
+.mini-rub-fig-fill { opacity: .34; }
+.mini-rub-fig-line { opacity: .95; }
+.mini-rub-guess { transform-box: view-box; transform-origin: 250px 360px; animation: miniRubGuess .4s cubic-bezier(.3,0,.3,1) backwards; }
+@keyframes miniRubGuess { from { opacity: 0; transform: scale(1.06); } }
+.mini-rub-overlay.match .mini-rub-guess { animation: miniRubMatch .7s cubic-bezier(.4,0,.2,1) backwards; }
+@keyframes miniRubMatch { from { opacity: 0; transform: translate(70px, -40px) rotate(7deg) scale(1.08); } 70% { opacity: 1; } }
+.mini-rub-overlay.match .mini-rub-fig-fill { opacity: .22; }
+.mini-rub-overlay.settle { opacity: .55; transition: opacity 1.2s; }
+.mini-rub-miss { transform-box: fill-box; transform-origin: center; animation: miniRubMiss .35s cubic-bezier(.3,1.5,.5,1) backwards; }
+.mini-rub-miss text { font-family: var(--serif); font-weight: bold; letter-spacing: 2px; }
+@keyframes miniRubMiss { from { opacity: 0; transform: scale(1.35); } }
+/* 墨色一亮 */
+.mini-rub-paper.lit .mini-rub-final, .mini-rub-paper.lit .mini-rub-ink { animation: miniRubLit 1.1s ease-out forwards; }
+@keyframes miniRubLit { 0% { filter: none; } 25% { filter: brightness(2.2) sepia(.5); } 100% { filter: contrast(1.25) brightness(.85); } }
+.mini-rub-paper.lit .mini-rub-shadow { box-shadow: 0 30px 60px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.3), 0 0 46px rgba(201,164,92,.45); }
+
+/* 朱笔圈 */
+.mini-rub-ring { fill: none; stroke: var(--red); stroke-width: 9; stroke-linecap: round; opacity: .92; stroke-dasharray: 1700; stroke-dashoffset: 1700; animation: miniRubRing .9s cubic-bezier(.5,0,.3,1) forwards; }
+.mini-rub-ring.thin { stroke-width: 3; opacity: .6; animation-delay: .12s; }
+@keyframes miniRubRing { to { stroke-dashoffset: 0; } }
+
+/* 朱印 */
+.mini-rub-seal { position: absolute; right: 26px; bottom: 30px; width: 92px; height: 92px; background: var(--red); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 4px var(--red), inset 0 0 0 6px #efe3cc;
+  opacity: 0; transform: scale(2.4) rotate(-14deg); pointer-events: none; }
+.mini-rub-seal span { writing-mode: vertical-rl; font-family: var(--serif); font-weight: bold; font-size: 36px; color: #efe3cc; letter-spacing: 2px; line-height: 1; }
+.mini-rub-paper.sealed .mini-rub-seal { animation: miniRubSeal .38s cubic-bezier(.3,0,.4,1.4) forwards; }
+@keyframes miniRubSeal { 0% { opacity: 0; transform: scale(2.4) rotate(-14deg); } 70% { opacity: .95; transform: scale(.94) rotate(-6deg); } 100% { opacity: .92; transform: scale(1) rotate(-6deg); } }
+
+/* 炭条光标 */
+.mini-rub-stick { position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none; opacity: 0; transition: opacity .15s; transform-origin: 8px 26px; filter: drop-shadow(0 6px 6px rgba(0,0,0,.5)); }
+.mini-rub-stick svg { display: block; transform: translate(0, 0); }
+.mini-rub-stick.on { opacity: 1; }
+
+/* 《白泽图》残页 */
+.mini-rub-book { position: absolute; left: 700px; top: 150px; width: 840px; height: 610px; z-index: 4;
+  background: linear-gradient(180deg, #e9dcc2, #dccaa7); border: 1px solid var(--ochre);
+  box-shadow: 0 24px 50px rgba(0,0,0,.65), inset 0 0 60px rgba(138,90,59,.35);
+  clip-path: polygon(0 1%, 6% 0, 18% 1.2%, 33% .3%, 49% 1.4%, 63% .2%, 79% 1%, 92% 0, 100% 1.5%, 99.4% 22%, 100% 47%, 99.2% 73%, 100% 98%, 85% 99.2%, 70% 100%, 52% 98.8%, 36% 100%, 20% 99%, 4% 100%, 0 98%, .7% 70%, 0 44%, .8% 20%);
+  transform-origin: right center; transform: perspective(1200px) rotateY(-80deg); opacity: 0; pointer-events: none;
+  transition: transform .9s cubic-bezier(.3,0,.2,1) .35s, opacity .4s .35s; }
+.mini-rub.p2 .mini-rub-book { transform: none; opacity: 1; pointer-events: auto; }
+.mini-rub-book::before { content: ''; position: absolute; inset: 22px; border: 1px solid rgba(138,90,59,.5); outline: 1px solid rgba(138,90,59,.25); outline-offset: 5px; pointer-events: none; }
+.mini-rub-book-head { position: absolute; right: 44px; top: 48px; writing-mode: vertical-rl; font-family: var(--serif); font-size: 26px; letter-spacing: 8px; color: var(--brown); }
+.mini-rub-cards { position: absolute; left: 80px; right: 120px; top: 80px; bottom: 80px; display: flex; justify-content: space-between; align-items: center; }
+
+/* 文字签 */
+.mini-rub-slip { position: relative; width: 118px; height: 400px; background: linear-gradient(180deg, #f2e7d1, #e7d8bb); border: 1px solid var(--ochre);
+  box-shadow: 0 6px 12px rgba(60,40,20,.35), inset 0 0 0 6px #f2e7d1, inset 0 0 0 7px rgba(138,90,59,.45); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  transition: transform .3s cubic-bezier(.3,1.4,.5,1), box-shadow .2s, opacity .3s; animation: miniRubCardIn .5s backwards; }
+.mini-rub-slip:nth-child(1) { animation-delay: 1.1s; } .mini-rub-slip:nth-child(2) { animation-delay: 1.22s; }
+.mini-rub-slip:nth-child(3) { animation-delay: 1.34s; } .mini-rub-slip:nth-child(4) { animation-delay: 1.46s; }
+@keyframes miniRubCardIn { from { opacity: 0; margin-top: 30px; } to { opacity: 1; margin-top: 0; } }
+.mini-rub-slip::before { content: ''; position: absolute; top: -12px; left: 50%; width: 14px; height: 22px; margin-left: -7px; background: var(--red); opacity: .8; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+.mini-rub-slip span { writing-mode: vertical-rl; font-family: var(--serif); font-size: 62px; letter-spacing: 22px; color: var(--ink2); pointer-events: none; margin-top: 22px; }
+.mini-rub-slip:hover { transform: translateY(-8px); box-shadow: 0 14px 24px rgba(60,40,20,.45), inset 0 0 0 6px #f2e7d1, inset 0 0 0 7px rgba(138,90,59,.45); }
+.mini-rub.busy .mini-rub-slip { cursor: default; }
+.mini-rub.busy .mini-rub-slip:hover { transform: none; }
+.mini-rub-slip.tried { opacity: .5; }
+.mini-rub-slip.tried::after { content: ''; position: absolute; left: 50%; top: 40px; bottom: 40px; width: 3px; margin-left: -1.5px; background: var(--red); opacity: .7; transform: rotate(8deg); }
+.mini-rub-slip.wrong { opacity: 1; box-shadow: 0 0 0 3px var(--red), 0 6px 12px rgba(60,40,20,.35), inset 0 0 0 6px #f2e7d1, inset 0 0 0 7px rgba(138,90,59,.45); }
+.mini-rub-slip.wrong::after { opacity: 0; }
+.mini-rub-slip.chosen { opacity: 1; transform: translateY(-8px); box-shadow: 0 0 0 3px var(--red), 0 14px 24px rgba(60,40,20,.45), inset 0 0 0 6px #f2e7d1, inset 0 0 0 7px rgba(138,90,59,.45); }
+.mini-rub-slip.chosen span { color: var(--red); }
+
+.mini-rub-swap { animation: miniRubSwap .6s; }
+@keyframes miniRubSwap { from { opacity: 0; } }

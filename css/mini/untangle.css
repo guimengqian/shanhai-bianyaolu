@@ -1,0 +1,48 @@
+/* 解结 · 玉镯结扣 */
+.mini-untangle { background: #0d0b0a; touch-action: none; }
+.mini-untangle .ut-bg { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; filter: brightness(.42) saturate(.75) sepia(.25); }
+.mini-untangle .ut-shade { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 62% 58% at 50% 55%, rgba(201,164,92,.16), rgba(42,29,22,.25) 55%, rgba(13,11,10,.82) 100%); }
+.mini-untangle .ut-svg { position: absolute; left: 0; top: 0; overflow: visible; touch-action: none; }
+
+/* 绳子：描边 + 本色 + 两道虚线搓出麻绳的股 */
+.ut-rope path { fill: none; stroke-linecap: round; }
+.ut-rope .out { stroke: #1a1414; stroke-width: 11; }
+.ut-rope .base { stroke-width: 7.5; }
+.ut-rope .fib { stroke-width: 7.5; stroke-dasharray: 3 7; opacity: .55; }
+.ut-rope .fib2 { stroke-width: 7.5; stroke-dasharray: 2.5 7.5; stroke-dashoffset: 5; opacity: .5; }
+/* 绷紧（有交叉）：底下一道红晕；松弛的绳子颜色暗一点 */
+.ut-glow { fill: none; stroke-linecap: round; stroke: #d9483a; stroke-width: 6; opacity: 0; transition: opacity .25s, stroke-width .25s; }
+.ut-glow.taut { stroke-width: 22; opacity: .55; }
+.ut-glows { filter: blur(5px); pointer-events: none; }
+.ut-rope.taut .out { stroke: #3a0d0a; }
+.ut-rope:not(.taut) .base, .ut-rope:not(.taut) .fib { filter: brightness(.8); }
+.ut-ropes { filter: drop-shadow(4px 7px 3px rgba(0,0,0,.55)); }
+
+/* 交叉处的勒痕 */
+.ut-x { fill: rgba(232,133,122,.18); stroke: #f0a99c; stroke-width: 3; opacity: .9; animation: ut-x 1.1s ease-in-out infinite; pointer-events: none; }
+@keyframes ut-x { 50% { opacity: .35; } }
+
+/* 玉镯 */
+.ut-ringback, .ut-ringfront { pointer-events: none; }
+.ut-ringback { filter: drop-shadow(5px 8px 4px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(223,230,234,.18)); }
+
+/* 绳结 */
+.ut-node { cursor: grab; }
+.ut-node .ut-hit { fill: transparent; }
+.ut-node .ut-knot, .ut-node .ut-hang { filter: drop-shadow(3px 5px 2px rgba(0,0,0,.6)); transition: transform .15s; }
+.ut-node:hover .ut-knot { transform: scale(1.08); }
+.ut-node.on { cursor: grabbing; }
+.ut-node.on .ut-knot { transform: scale(1.18); filter: drop-shadow(0 0 8px rgba(240,200,120,.9)) drop-shadow(3px 5px 2px rgba(0,0,0,.6)); }
+.mini-untangle.won .ut-node { cursor: default; }
+
+/* 右上角计数 */
+.ut-count { position: absolute; right: 40px; top: 40px; padding: 10px 22px; font-family: var(--kai); font-size: 24px; letter-spacing: 3px;
+  color: var(--paper); background: rgba(13,11,10,.78); border: 1px solid var(--ochre); box-shadow: 0 0 0 3px rgba(13,11,10,.45);
+  pointer-events: none; white-space: nowrap; }
+.ut-count b { display: inline-block; min-width: 1.4em; text-align: center; font-family: var(--serif); font-size: 32px; color: #e8857a; margin: 0 4px; }
+.ut-count.zero b { color: var(--gold); }
+.ut-count.zero { border-color: var(--gold); }
+.ut-count.bump b { animation: ut-bump .3s; }
+@keyframes ut-bump { 40% { transform: scale(1.35); } }
+.mini-untangle.won .ut-count { border-color: var(--gold); color: var(--gold); }

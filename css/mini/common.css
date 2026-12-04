@@ -1,0 +1,11 @@
+/* 小游戏公共样式 */
+.mini { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: hidden; animation: fadein .3s; }
+.mini-tip { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%) translateY(10px); padding: 12px 28px;
+  background: rgba(13,11,10,.88); border: 1px solid var(--ochre2); color: var(--paper); font-size: 24px; letter-spacing: 2px;
+  font-family: var(--kai); opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; z-index: 50; white-space: nowrap; }
+.mini-tip.on { opacity: 1; transform: translateX(-50%); }
+.mini-title { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); font-size: 34px; letter-spacing: 10px;
+  color: var(--paper); text-shadow: 0 0 12px #000; font-family: var(--serif); pointer-events: none; white-space: nowrap; }
+.mini-sub { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); font-size: 22px; letter-spacing: 3px;
+  color: #d9cbb2; text-shadow: 0 0 10px #000; font-family: var(--kai); pointer-events: none; white-space: nowrap; }
+.mini-exit { position: absolute; right: 40px; bottom: 40px; z-index: 40; }

@@ -1,0 +1,119 @@
+/* 小游戏 · 残简连句 */
+.mini-idiom { background: #0d0b0a; user-select: none; touch-action: none; }
+.mini-idiom.dragging, .mini-idiom.dragging * { cursor: grabbing !important; }
+.ix-bg { position: absolute; inset: 0; width: 1600px; height: 900px; object-fit: cover; pointer-events: none;
+  filter: brightness(.34) saturate(.6) blur(2px); transform: scale(1.03); }
+.ix-shade { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 80% 75% at 50% 52%, rgba(13,11,10,.15), rgba(13,11,10,.8)); }
+
+/* 手卷：宣纸 + 两端轴杆 */
+.ix-paper { position: absolute; left: 120px; top: 136px; width: 1360px; height: 744px; pointer-events: none;
+  box-shadow: 0 18px 40px rgba(0,0,0,.6), 0 2px 0 #c9b38f, 0 4px 0 #b59c78, 0 8px 14px rgba(0,0,0,.6); }
+.ix-paper canvas { display: block; }
+.ix-rod { position: absolute; top: 122px; width: 20px; height: 772px; border-radius: 6px; pointer-events: none; border: 1.5px solid #1a1414;
+  background: linear-gradient(90deg, #2a1d16, #8a5a3b 40%, #b9825a 52%, #8a5a3b 64%, #2a1d16);
+  box-shadow: 0 10px 20px rgba(0,0,0,.6); }
+.ix-rod::before, .ix-rod::after { content: ""; position: absolute; left: -4px; width: 24px; height: 16px; border-radius: 4px;
+  background: linear-gradient(90deg, #8a5a3b, #c9a45c 50%, #8a5a3b); border: 1.5px solid #1a1414; }
+.ix-rod::before { top: -10px; } .ix-rod::after { bottom: -10px; }
+.ix-rod.l { left: 104px; } .ix-rod.r { left: 1476px; }
+
+.ix-colname { position: absolute; top: 420px; writing-mode: vertical-rl; font-family: var(--kai); font-size: 22px; letter-spacing: 10px;
+  color: rgba(138,90,59,.7); pointer-events: none; }
+.ix-colname.l { left: 168px; } .ix-colname.r { left: 1408px; }
+
+/* 中间的简册：五个空位 + 两道编绳 */
+.ix-cords { position: absolute; left: 566px; width: 468px; pointer-events: none;   /* top、height、编绳位置 --c1/--c2 由 js 按字格给 */
+  background: linear-gradient(180deg, rgba(0,0,0,0) calc(var(--c1) - 1px), rgba(138,90,59,.45) calc(var(--c1) - 1px) calc(var(--c1) + 1px),
+    rgba(0,0,0,0) calc(var(--c1) + 1px) calc(var(--c2) - 1px), rgba(138,90,59,.45) calc(var(--c2) - 1px) calc(var(--c2) + 1px), rgba(0,0,0,0) calc(var(--c2) + 1px)); }
+.ix-slot { position: absolute; width: 60px; border: 1.5px dashed rgba(138,90,59,.45); border-radius: 3px; pointer-events: none; }
+.mini-idiom.ending .ix-cords, .mini-idiom.ending .ix-slot { opacity: 0; transition: opacity .8s; }
+
+/* 竹简 */
+.ix-slip { position: absolute; width: 60px; height: 112px; z-index: 3; cursor: grab;
+  filter: drop-shadow(2px 4px 2px rgba(42,29,22,.5)); transition: filter .2s, translate .2s; }
+.ix-body { position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 26px 20px at var(--sx) var(--sy), rgba(42,29,22,.26), rgba(42,29,22,0) 70%),
+    repeating-linear-gradient(90deg, rgba(138,90,59,.14) 0 1px, rgba(0,0,0,0) 1px 6px),
+    linear-gradient(90deg, #8a5a3b, #b9825a 9%, #d9bf8a 36%, #e4d3b4 52%, #c9a45c 84%, #8a5a3b); }
+.ix-body::after { content: ""; position: absolute; inset: 0; transition: opacity 1s; }
+.ix-slip.L .ix-body::after { background: linear-gradient(180deg, rgba(42,29,22,0) 82%, rgba(42,29,22,.45)); }
+.ix-slip.R .ix-body::after { background: linear-gradient(0deg, rgba(42,29,22,0) 82%, rgba(42,29,22,.45)); }
+.ix-txt { position: absolute; inset: 0; font-family: var(--kai);
+  color: rgba(26,20,20,.74); text-shadow: 0 0 2px rgba(26,20,20,.45); }
+/* 每个字一个 32px 见方的字格，top 由 js 按统一字距给出；字号、字格与 idiom.js 的 FS 一致 */
+.ix-ch { position: absolute; left: 0; width: 100%; height: 32px; font-size: 32px; line-height: 32px; text-align: center; }
+.ix-slip:hover { filter: drop-shadow(0 0 6px rgba(201,164,92,.7)) drop-shadow(2px 4px 2px rgba(42,29,22,.5)); }
+.ix-slip.sel, .ix-slip.over { translate: 0 -4px;
+  filter: drop-shadow(0 0 1.5px rgba(184,50,42,.95)) drop-shadow(0 0 10px rgba(201,164,92,.95)) drop-shadow(2px 6px 3px rgba(42,29,22,.5)); }
+.ix-slip.over { scale: 1.06; }
+.ix-slip.shake { animation: ix-shake .45s; }
+@keyframes ix-shake { 0%,100% { translate: 0 0; } 20% { translate: -6px 0; } 40% { translate: 5px 0; } 60% { translate: -4px 0; } 80% { translate: 2px 0; } }
+.ix-slip.hint { animation: ix-hint 1.2s ease-in-out 3; }
+@keyframes ix-hint { 50% { filter: drop-shadow(0 0 2px rgba(184,50,42,.9)) drop-shadow(0 0 16px rgba(201,164,92,1)) drop-shadow(0 0 6px rgba(240,200,120,.9)); translate: 0 -5px; scale: 1.06; } }
+
+/* 连对：飞进简册，墨迹晕开 */
+.ix-slip.fly { z-index: 5; cursor: default; pointer-events: none;
+  transition: left .72s cubic-bezier(.5,0,.25,1), top .72s cubic-bezier(.5,0,.25,1), rotate .72s, filter .4s, scale .8s, opacity .8s; }
+.ix-slip.whole .ix-body::after { opacity: 0; }
+.ix-slip.whole .ix-txt { color: #0d0b0a; filter: none; animation: ix-ink 1.3s ease-out both; }
+@keyframes ix-ink {
+  0% { text-shadow: 0 0 0 rgba(13,11,10,0); color: rgba(26,20,20,.74); }
+  35% { text-shadow: 0 0 12px rgba(13,11,10,.8), 0 0 4px rgba(13,11,10,.9); }
+  100% { text-shadow: 0 0 1.5px rgba(13,11,10,.55); color: #0d0b0a; } }
+.ix-bloom { position: absolute; width: 100px; height: 100px; border-radius: 50%; pointer-events: none; z-index: 6; mix-blend-mode: multiply;
+  background: radial-gradient(circle, rgba(13,11,10,.55), rgba(13,11,10,.25) 40%, rgba(13,11,10,0) 70%);
+  animation: ix-bloom 1.3s ease-out forwards; }
+@keyframes ix-bloom { 0% { transform: scale(.15); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+
+/* 小注 */
+.ix-note { position: absolute; left: 500px; top: 410px; width: 600px; padding: 16px 26px 16px 30px; z-index: 4; pointer-events: none;
+  background: #f4ead6; color: #1a1414; border-left: 5px solid #b8322a; opacity: 0; transform: translateY(10px);
+  box-shadow: 0 6px 16px rgba(42,29,22,.35), inset 0 0 0 1px rgba(185,130,90,.5); transition: opacity .5s, transform .5s; }
+.ix-note.on { opacity: 1; transform: none; }
+.ix-note-word { font-family: var(--serif); font-weight: bold; font-size: 34px; letter-spacing: 10px; color: #1a1414; }
+.ix-note-q { font-family: var(--kai); font-size: 24px; line-height: 1.5; margin: 6px 0 8px; padding: 6px 0; border-top: 1px solid #b9825a; border-bottom: 1px solid #b9825a; }
+.ix-note-q span { font-size: 18px; color: #8a5a3b; margin-left: 6px; white-space: nowrap; }
+.ix-note-p { font-size: 19px; line-height: 1.6; color: #2a1d16; }
+
+/* 收尾：纸面压暗，书浮上来 */
+.ix-dim { position: absolute; left: 120px; top: 136px; width: 1360px; height: 744px; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 60% 70% at 50% 62%, rgba(13,11,10,.25), rgba(13,11,10,.6)); opacity: 0; transition: opacity 1s; }
+.mini-idiom.ending .ix-dim { opacity: 1; }
+.mini-idiom.ending .ix-colname { opacity: .3; transition: opacity 1s; }
+.ix-slip.drift { opacity: 0; translate: 40px 60px; rotate: 18deg; transition: opacity 1.4s, translate 1.6s ease-in, rotate 1.6s; }
+/* 收尾：书 */
+.ix-book { position: absolute; z-index: 3; pointer-events: none; opacity: 0; transform: translateY(30px) scale(.94);
+  filter: drop-shadow(0 16px 24px rgba(0,0,0,.55)); transition: opacity .7s, transform .7s; }
+.ix-book svg { position: absolute; left: 0; top: 0; }
+.ix-book.on { opacity: 1; transform: none; }
+.ix-book.glow { animation: ix-glow 1.8s ease-out forwards; }
+@keyframes ix-glow {
+  0% { filter: drop-shadow(0 16px 24px rgba(0,0,0,.55)); }
+  35% { filter: drop-shadow(0 0 40px rgba(244,215,122,1)) drop-shadow(0 0 14px rgba(244,215,122,.9)) brightness(1.08); }
+  100% { filter: drop-shadow(0 0 26px rgba(201,164,92,.85)); } }
+.ix-col { position: absolute; width: 34px; writing-mode: vertical-rl; text-orientation: upright; font-family: var(--kai); font-size: 30px;
+  line-height: 34px; letter-spacing: 6px; color: #1a1414; opacity: 0; filter: blur(4px); transition: opacity .8s, filter .8s; }
+.ix-col.on { opacity: .92; filter: none; }
+.ix-slip.home { scale: .35; opacity: 0; transition: left .75s cubic-bezier(.5,0,.25,1), top .75s cubic-bezier(.5,0,.25,1), scale .75s ease-in, opacity .6s .2s; }
+.mini-idiom.ending .ix-note { opacity: 0; }
+
+/* 第一次的说明 */
+.ix-intro { position: absolute; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; background: rgba(13,11,10,.7); }
+.ix-intro.on { display: flex; animation: fadein .25s; }
+.ix-intro-card { position: relative; width: 760px; padding: 34px 50px 30px; color: #1a1414; background: #efe3cc; border: 2px solid #1a1414;
+  box-shadow: inset 0 0 0 8px #efe3cc, inset 0 0 0 9px #b9825a, 0 16px 40px rgba(0,0,0,.8); }
+.ix-intro-card::before, .ix-intro-card::after { content: ""; position: absolute; left: -14px; right: -14px; height: 20px;
+  background: #2a1d16; border: 1.6px solid #1a1414; border-radius: 10px; }
+.ix-intro-card::before { top: -14px; } .ix-intro-card::after { bottom: -14px; }
+.ix-intro-title { font-family: var(--serif); font-size: 46px; letter-spacing: 24px; text-align: center; color: #b8322a; }
+.ix-intro-sub { text-align: center; font-family: var(--kai); font-size: 19px; color: #8a5a3b; margin: 2px 0 14px; letter-spacing: 2px; }
+.ix-intro-card ul { margin: 0; padding: 14px 0 0 0; list-style: none; border-top: 1px solid #b9825a; }
+.ix-intro-card li { position: relative; padding-left: 30px; font-family: var(--kai); font-size: 23px; line-height: 1.6; margin-bottom: 10px; }
+.ix-intro-card li::before { content: ""; position: absolute; left: 6px; top: 13px; width: 10px; height: 10px; background: #b8322a; transform: rotate(45deg); }
+.ix-intro-card b { color: #b8322a; }
+.ix-intro-go { display: block; margin: 16px auto 0; font-size: 26px; padding: 10px 48px; letter-spacing: 10px; }
+
+.ix-ink { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; pointer-events: none; z-index: 7; }
+.mini-idiom .mini-title, .mini-idiom .mini-sub, .mini-idiom .mini-tip { z-index: 20; }

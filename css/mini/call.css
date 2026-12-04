@@ -1,0 +1,78 @@
+/* 小游戏 · 卯时呼名 */
+.mini-call { background: #0d0b0a; --p: 0; }
+.mini-call-world { position: absolute; inset: 0; will-change: transform; }
+.mini-call-bg { position: absolute; inset: 0; width: 1600px; height: 900px; object-fit: cover; filter: brightness(.42) saturate(.75); }
+.mini-call-cave { position: absolute; left: 600px; top: 400px; width: 380px; height: 440px; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 55%, rgba(95,160,138,.45), rgba(46,90,78,.18) 50%, rgba(0,0,0,0) 72%); mix-blend-mode: screen; }
+.mini-call-beast { position: absolute; left: 790px; top: 236px; width: 520px; height: 520px; opacity: 0; transform-origin: 50% 100%; pointer-events: none;
+  filter: brightness(0) drop-shadow(0 0 18px rgba(95,160,138,.55)); }
+.mini-call-beast img { width: 520px; height: 520px; display: block; }
+.mini-call-beast i { position: absolute; top: 312px; width: 16px; height: 10px; border-radius: 50%; background: #f4d77a;
+  box-shadow: 0 0 10px 4px rgba(244,215,122,.8), 0 0 30px 10px rgba(201,164,92,.4); animation: mcl-blink 3.4s infinite; }
+.mini-call-beast i.l { left: 151px; } .mini-call-beast i.r { left: 353px; }
+@keyframes mcl-blink { 0%,46%,54%,100% { transform: scaleY(1); } 50% { transform: scaleY(.1); } }
+.mini-call.fired .mini-call-beast { filter: brightness(1.05) saturate(.9) drop-shadow(0 0 30px rgba(239,227,204,.6)); }
+.mini-call.fired .mini-call-beast i { opacity: 0; transition: opacity .6s; }
+
+.mini-call-dawn { position: absolute; inset: 0; pointer-events: none; opacity: .45;
+  background: linear-gradient(180deg, rgba(232,133,122,.55), rgba(201,164,92,.32) 38%, rgba(201,164,92,.06) 70%, rgba(0,0,0,0) 90%);
+  mix-blend-mode: screen; }
+.mini-call-beams { position: absolute; inset: 0; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
+.mini-call-beams i { position: absolute; top: -80px; height: 1060px; width: calc(150px + var(--i) * 14px);
+  left: calc(60px + var(--i) * 250px); transform-origin: 50% 0; opacity: 0;
+  transform: rotate(calc(16deg - var(--i) * 6.4deg)) translateY(-105%);
+  background: linear-gradient(180deg, rgba(255,236,200,.75), rgba(232,170,122,.35) 40%, rgba(201,164,92,0) 85%);
+  filter: blur(14px); transition: transform .7s cubic-bezier(.2,.8,.3,1), opacity .7s; }
+.mini-call-beams i.on { opacity: calc(.35 + var(--p) * .55); transform: rotate(calc(16deg - var(--i) * 6.4deg)) translateY(0); }
+
+.mini-call-scroll { position: absolute; left: 800px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; --glow: 0px; }
+.mini-call-scroll .rod { width: 260px; height: 22px; border-radius: 11px; position: relative; z-index: 2;
+  background: linear-gradient(180deg, #5a3a28, #2a1d16 70%, #1a1414); border: 1.5px solid #1a1414;
+  box-shadow: 0 4px 10px rgba(0,0,0,.6); }
+.mini-call-scroll .rod::before, .mini-call-scroll .rod::after { content: ""; position: absolute; top: -3px; width: 18px; height: 28px; border-radius: 6px;
+  background: linear-gradient(180deg, #e2c886, #c9a45c 50%, #8a6a30); border: 1.5px solid #1a1414; }
+.mini-call-scroll .rod::before { left: -10px; } .mini-call-scroll .rod::after { right: -10px; }
+.mini-call-scroll .sheet { width: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: -4px 0;
+  background:
+    linear-gradient(90deg, rgba(138,90,59,.25), rgba(0,0,0,0) 8%, rgba(0,0,0,0) 92%, rgba(138,90,59,.25)),
+    radial-gradient(ellipse at 50% 40%, #f1e6d0, #e4d3b4 75%, #d4bc96);
+  outline: 1.5px solid rgba(184,50,42,.45); outline-offset: -14px;
+  box-shadow: 0 0 var(--glow) calc(var(--glow) * .35) rgba(255,214,150,.7), 0 10px 30px rgba(0,0,0,.6);
+  transform-origin: 50% 50%; }
+.mini-call-scroll .sheet span { font-family: "Kaiti SC","STKaiti","KaiTi",serif; color: #120e0c; line-height: 1; display: flex; align-items: center; justify-content: center;
+  text-shadow: 0 0 calc(var(--glow) * .5) rgba(201,164,92,.95), 0 0 2px rgba(18,14,12,.6); }
+.mini-call.fired .mini-call-scroll .sheet span { animation: mcl-namefire 1.2s ease-out; }
+@keyframes mcl-namefire { 0% { text-shadow: 0 0 60px #fff, 0 0 20px #f4d77a; } }
+
+.mini-call-motes { position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--p) * 1.2); }
+.mini-call-motes b { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #f4e2b8;
+  box-shadow: 0 0 6px 2px rgba(244,215,122,.5); animation: mcl-mote linear infinite; }
+@keyframes mcl-mote { 0% { transform: translate(0,0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(-60px,260px); opacity: 0; } }
+
+.mini-call-flash { position: absolute; inset: 0; pointer-events: none; background: #fffaf0; opacity: 0; }
+.mini-call-flash.on { animation: mcl-flash 1.5s ease-out forwards; }
+@keyframes mcl-flash { 0% { opacity: 0; } 8% { opacity: 1; } 100% { opacity: 0; } }
+.mini-call.fired .mini-call-world { animation: mcl-quake .9s; }
+@keyframes mcl-quake { 0%,100% { transform: none; } 10% { transform: translate(-22px,12px); } 20% { transform: translate(20px,-14px); } 30% { transform: translate(-16px,-8px); }
+  45% { transform: translate(12px,10px); } 60% { transform: translate(-8px,4px); } 80% { transform: translate(4px,-3px); } }
+
+.mini-call-btn { position: absolute; left: 800px; top: 760px; width: 260px; height: 260px; margin: -130px 0 0 -130px; cursor: pointer; touch-action: none; z-index: 10; }
+.mini-call-btn svg { position: absolute; inset: 0; pointer-events: none; }
+.mini-call-btn .trk { fill: none; stroke: rgba(239,227,204,.16); stroke-width: 6; }
+.mini-call-btn .arc { fill: none; stroke: #e2c886; stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(244,215,122,.8)); transition: stroke .2s; }
+.mini-call-btn .arc.full { stroke: #fff2cf; }
+.mini-call-btn .seal { position: absolute; left: 55px; top: 55px; width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, #d0473c, #b8322a 55%, #8e2219); border: 3px solid #1a1414;
+  box-shadow: inset 0 0 0 7px #b8322a, inset 0 0 0 9.5px rgba(239,227,204,.85), 0 8px 24px rgba(0,0,0,.6), 0 0 0 rgba(244,215,122,0);
+  display: flex; align-items: center; justify-content: center; transition: transform .15s, box-shadow .3s; }
+.mini-call-btn .seal span { font-family: "Kaiti SC","STKaiti","KaiTi",serif; font-size: 84px; color: #efe3cc; line-height: 1; margin-top: -4px;
+  text-shadow: 0 2px 0 rgba(26,20,20,.5); }
+.mini-call-btn:hover .seal { transform: scale(1.04); box-shadow: inset 0 0 0 7px #b8322a, inset 0 0 0 9.5px rgba(239,227,204,.85), 0 8px 24px rgba(0,0,0,.6), 0 0 26px rgba(244,215,122,.45); }
+.mini-call-btn.hold .seal { transform: scale(.93); box-shadow: inset 0 0 0 7px #b8322a, inset 0 0 0 9.5px rgba(239,227,204,.85), 0 3px 10px rgba(0,0,0,.6), 0 0 calc(20px + var(--p) * 50px) rgba(244,215,122,.8); }
+.mini-call-btn.fire .seal { animation: mcl-btnfire .8s ease-out; }
+@keyframes mcl-btnfire { 30% { transform: scale(1.18); } }
+.mini-call-ripple { position: absolute; left: 800px; top: 760px; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%;
+  border: 2px solid rgba(244,215,122,.7); pointer-events: none; z-index: 9; animation: mcl-ripple 1.1s ease-out forwards; }
+@keyframes mcl-ripple { from { transform: scale(1); opacity: .9; } to { transform: scale(var(--s)); opacity: 0; } }
+/* 提示条挪到呼按钮右侧，免得挡住 */
+.mini-call .mini-tip { left: 1210px; bottom: 120px; }

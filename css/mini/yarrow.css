@@ -1,0 +1,30 @@
+/* 子时起卦 · 揲蓍 */
+.mini-yarrow { background: #0d0b0a; }
+.mini-yarrow-table, .mini-yarrow-cv { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
+.mini-yarrow-table { pointer-events: none; }
+.mini-yarrow-cv { touch-action: none; }
+.mini-yarrow.grabbing .mini-yarrow-cv { cursor: grabbing !important; }
+.mini-yarrow-cv.shake { animation: mini-yarrow-shake .4s; }
+@keyframes mini-yarrow-shake { 0%,100% { translate: 0 0; } 20% { translate: -6px 0; } 40% { translate: 5px 0; } 60% { translate: -4px 0; } 80% { translate: 2px 0; } }
+
+.mini-yarrow-flame { transform-origin: 100px 282px; animation: mini-yarrow-flame 1.6s ease-in-out infinite; }
+@keyframes mini-yarrow-flame { 0%,100% { transform: scale(1, 1) rotate(0); } 30% { transform: scale(.94, 1.06) rotate(-3deg); } 65% { transform: scale(1.04, .95) rotate(2deg); } }
+.mini-yarrow-lampglow { animation: mini-yarrow-glow 2.4s ease-in-out infinite; }
+@keyframes mini-yarrow-glow { 0%,100% { opacity: .9; } 45% { opacity: 1; } 70% { opacity: .78; } }
+
+.mini-yarrow-panel { position: absolute; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+.mini-yarrow-panel svg, .mini-yarrow-panel canvas, .mini-yarrow-gold { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.mini-yarrow-gold { pointer-events: none; opacity: 0; transition: opacity .8s;
+  background: radial-gradient(ellipse at 50% 55%, rgba(244,215,122,.3), rgba(201,164,92,.08) 55%, rgba(201,164,92,0) 75%); mix-blend-mode: screen; }
+.mini-yarrow-panel.gold { animation: mini-yarrow-gold 1.6s ease-out forwards; }
+.mini-yarrow-panel.gold .mini-yarrow-gold { opacity: 1; }
+@keyframes mini-yarrow-gold {
+  0% { filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+  35% { filter: drop-shadow(0 0 36px rgba(244,215,122,.9)) brightness(1.06); }
+  100% { filter: drop-shadow(0 0 22px rgba(201,164,92,.7)); }
+}
+
+.mini-yarrow-rem { position: absolute; top: 742px; transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  font-family: var(--kai); font-size: 26px; letter-spacing: 4px; color: #f0d68e; text-shadow: 0 0 10px rgba(201,164,92,.8), 0 0 4px #000;
+  transition: opacity .3s, transform .3s; }
+.mini-yarrow-rem.on { opacity: 1; transform: translate(-50%, 0); }

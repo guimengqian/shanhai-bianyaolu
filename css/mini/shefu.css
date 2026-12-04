@@ -1,0 +1,194 @@
+/* 射覆 · 认兽 */
+.mini-shefu { background: #0d0b0a; }
+.sf-room { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; pointer-events: none; }
+.sf-lampglow { animation: sf-glow 3s ease-in-out infinite; }
+@keyframes sf-glow { 0%,100% { opacity: .9; } 45% { opacity: 1; } 70% { opacity: .8; } }
+.mini-shefu button { font-family: var(--kai); }
+
+/* ───── 盂 ───── */
+.sf-bowl { position: absolute; left: 620px; top: 166px; width: 320px; height: 230px; z-index: 3; pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)); transform-origin: 50% 100%;
+  transition: transform 1.1s cubic-bezier(.3,.1,.2,1), opacity 1.1s, filter 1.1s; }
+.sf-bowl svg { display: block; }
+.mini-shefu:not(.revealing) .sf-bowl { animation: sf-breathe 4.5s ease-in-out infinite; }
+@keyframes sf-breathe { 0%,100% { filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)); } 50% { filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(201,164,92,.25)); } }
+.sf-bowl.lift { transform: translate(150px, -150px) rotate(24deg) scale(.86); opacity: .9;
+  filter: drop-shadow(0 30px 24px rgba(0,0,0,.6)); }
+.sf-bowlshadow { transition: opacity 1s; }
+.sf-bowlshadow.lift { opacity: .15; }
+
+/* 盂下浮起的名字 */
+.sf-under { position: absolute; left: 600px; top: 150px; width: 360px; height: 250px; z-index: 2; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 50% 42% at 50% 78%, rgba(244,215,122,.5), rgba(201,164,92,.12) 60%, rgba(201,164,92,0) 80%);
+  transition: opacity .8s; }
+.sf-under.on { opacity: 1; }
+.sf-under-name { position: absolute; left: 50%; bottom: 30px; transform: translate(-50%, 30px) scale(.7); opacity: 0;
+  font-family: var(--serif); font-size: 84px; font-weight: bold; letter-spacing: 14px; color: #f0d68e; white-space: nowrap;
+  text-shadow: 0 0 18px rgba(244,215,122,.9), 0 0 4px #000, 0 3px 0 #2a1d16;
+  transition: transform 1.4s cubic-bezier(.2,.8,.2,1), opacity 1s; }
+.sf-under.on .sf-under-name { transform: translate(-50%, -20px) scale(1); opacity: 1; }
+
+/* 白泽答话时盖下的一方印 */
+.sf-seal { position: absolute; left: 960px; top: 186px; z-index: 4; pointer-events: none; opacity: 0;
+  min-width: 74px; height: 74px; padding: 0 10px; line-height: 70px; text-align: center; white-space: nowrap;
+  font-family: var(--serif); font-size: 42px; font-weight: bold; color: #efe3cc; background: #b8322a;
+  border: 3px solid #efe3cc; outline: 2px solid #b8322a; border-radius: 6px; transform: rotate(-8deg); }
+.sf-seal.n { background: #1a1414; outline-color: #1a1414; }
+.sf-seal.r { background: #c9a45c; color: #1a1414; border-color: #2a1d16; outline-color: #c9a45c; }
+.sf-seal.u { background: #2f6f7e; outline-color: #2f6f7e; font-size: 34px; }
+.sf-seal.on { animation: sf-stamp 3.2s ease-out forwards; }
+@keyframes sf-stamp {
+  0% { opacity: 0; transform: rotate(-8deg) scale(1.9); }
+  10% { opacity: 1; transform: rotate(-8deg) scale(.94); }
+  16% { transform: rotate(-8deg) scale(1); }
+  75% { opacity: .95; }
+  100% { opacity: 0; transform: rotate(-8deg) scale(1); }
+}
+.mini-shefu.revealing .sf-seal { display: none; }
+
+/* ───── 兽签 ───── */
+.sf-slip { position: absolute; width: 92px; height: 336px; z-index: 5; cursor: pointer; transform: rotate(var(--rot));
+  background:
+    repeating-linear-gradient(90deg, rgba(138,90,59,0) 0 9px, rgba(138,90,59,.16) 9px 10px, rgba(138,90,59,0) 10px 17px),
+    linear-gradient(90deg, #b9825a 0, #e4d3b4 14%, #efe3cc 46%, #e4d3b4 80%, #b9825a 100%);
+  border: 2px solid #1a1414; border-radius: 6px 6px 4px 4px;
+  box-shadow: 4px 8px 0 rgba(13,11,10,.55), inset 0 0 0 1px rgba(239,227,204,.5);
+  transition: transform .2s, box-shadow .2s, filter .3s, opacity .3s; }
+.sf-slip:hover { transform: rotate(var(--rot)) translateY(-6px); box-shadow: 6px 14px 0 rgba(13,11,10,.5), inset 0 0 0 1px rgba(239,227,204,.5), 0 0 0 2px #c9a45c; }
+.sf-slip-hole { position: absolute; left: 50%; top: 12px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+  background: #2a1d16; box-shadow: inset 0 2px 2px #0d0b0a; }
+.sf-slip-hole::before { content: ""; position: absolute; left: 4px; top: -26px; width: 3px; height: 30px; background: #b8322a; border-radius: 2px; }
+.sf-slip-name { position: absolute; left: 0; right: 0; top: 34px; margin: 0 auto; writing-mode: vertical-rl; text-orientation: upright;
+  font-family: var(--serif); font-weight: bold; font-size: 38px; letter-spacing: 4px; color: #1a1414; height: 140px; line-height: 92px;
+  display: flex; align-items: center; justify-content: flex-start; width: 92px; }
+.sf-slip-tags { position: absolute; left: 0; right: 0; top: 180px; height: 116px; display: flex; flex-direction: row-reverse; justify-content: center; gap: 4px; }
+.sf-slip-tags span { writing-mode: vertical-rl; text-orientation: upright; font-family: var(--kai); font-size: 18px; letter-spacing: 1px; color: #5a3a26; line-height: 22px; }
+.sf-slip-read { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); width: 30px; height: 26px; padding: 0;
+  font-size: 17px; line-height: 24px; color: #efe3cc; background: #8a5a3b; border: 1px solid #1a1414; border-radius: 3px; cursor: pointer; z-index: 2; }
+.sf-slip-read:hover { background: #b8322a; }
+.sf-strike { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.sf-slip.out { filter: saturate(.4) brightness(.62); }
+.sf-slip.out .sf-strike { opacity: 1; animation: sf-swipe .3s ease-out; }
+@keyframes sf-swipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* 射：签一齐亮起，点哪支射哪支 */
+.mini-shefu.shooting .sf-slip { animation: sf-aim 1.2s ease-in-out infinite; }
+.mini-shefu.shooting .sf-slip:hover { filter: none; box-shadow: 6px 14px 0 rgba(13,11,10,.5), 0 0 0 3px #b8322a, 0 0 26px rgba(184,50,42,.7); }
+@keyframes sf-aim { 0%,100% { box-shadow: 4px 8px 0 rgba(13,11,10,.55), 0 0 0 2px rgba(201,164,92,.3); } 50% { box-shadow: 4px 8px 0 rgba(13,11,10,.55), 0 0 0 2px #c9a45c, 0 0 18px rgba(201,164,92,.55); } }
+.mini-shefu.revealing .sf-slip { cursor: default; pointer-events: none; }
+.mini-shefu.revealing .sf-slip:not(.guess):not(.truth) { opacity: .45; }
+.sf-slip.guess { box-shadow: 4px 8px 0 rgba(13,11,10,.55), 0 0 0 3px #b8322a, 0 0 22px rgba(184,50,42,.7); transform: rotate(0) translateY(-10px); }
+.sf-slip.truth { filter: none; box-shadow: 4px 8px 0 rgba(13,11,10,.55), 0 0 0 4px #c9a45c, 0 0 34px rgba(244,215,122,.85); transform: rotate(0) translateY(-16px); }
+.sf-slip.out.truth .sf-strike { opacity: .25; }
+
+/* ───── 左：问答录 ───── */
+.sf-log { position: absolute; left: 34px; top: 132px; width: 330px; height: 736px; z-index: 6;
+  background: #e4d3b4; border: 2px solid #1a1414; box-shadow: inset 0 0 0 6px #e4d3b4, inset 0 0 0 7px #b9825a, 0 12px 24px rgba(0,0,0,.6);
+  color: #1a1414; font-family: var(--kai); }
+.sf-log::before, .sf-log::after { content: ""; position: absolute; left: -10px; right: -10px; height: 16px; background: #2a1d16;
+  border: 1.6px solid #1a1414; border-radius: 8px; }
+.sf-log::before { top: -12px; } .sf-log::after { bottom: -12px; }
+.sf-log-head { margin: 22px 0 0; text-align: center; font-family: var(--serif); font-size: 28px; letter-spacing: 12px; color: #2a1d16; }
+.sf-left { text-align: center; margin-top: 8px; color: #5a3a26; }
+.sf-left-label { font-size: 20px; letter-spacing: 2px; }
+.sf-left-n { font-family: var(--serif); font-size: 40px; color: #b8322a; margin: 0 6px; vertical-align: -4px; }
+.sf-dots { display: flex; justify-content: center; gap: 10px; margin: 6px 0 10px; }
+.sf-dots i { width: 14px; height: 14px; border-radius: 50%; background: #b8322a; border: 1.5px solid #1a1414; transition: background .3s; }
+.sf-dots i.used { background: transparent; border-style: dashed; border-color: #8a5a3b; }
+.sf-log-list { list-style: none; margin: 0 18px; padding: 0; height: 430px; overflow-y: auto; border-top: 1px solid #b9825a; }
+.sf-log-list li { position: relative; padding: 9px 4px 9px 34px; border-bottom: 1px dashed rgba(138,90,59,.5); animation: fadein .4s; }
+.sf-log-list li b { position: absolute; left: 2px; top: 9px; font-family: var(--serif); font-size: 18px; color: #8a5a3b; }
+.sf-q { font-size: 20px; line-height: 26px; display: block; padding-right: 66px; word-break: break-all; }
+.sf-log-list em, .sf-log-empty em { font-style: normal; font-family: var(--serif); font-weight: bold; display: inline-block; padding: 0 8px; border-radius: 3px;
+  color: #efe3cc; background: #b8322a; font-size: 18px; line-height: 26px; }
+.sf-log-list em { position: absolute; right: 4px; top: 9px; }
+.sf-log-list small { display: block; margin-top: 3px; font-size: 16px; color: #5a3a26; }
+em.n { background: #1a1414; } em.r { background: #c9a45c; color: #1a1414; } em.u { background: #2f6f7e; }
+.sf-log-empty { position: absolute; left: 18px; right: 18px; top: 240px; text-align: center; font-size: 19px; line-height: 2; color: #5a3a26; }
+.sf-log-empty small { font-size: 15px; }
+.mini-shefu.has-log .sf-log-empty { display: none; }
+.sf-log-btns { position: absolute; left: 0; right: 0; bottom: 26px; display: flex; justify-content: center; gap: 16px; }
+.sf-shoot { font-size: 30px; padding: 8px 40px; letter-spacing: 8px; }
+.sf-shoot:disabled { opacity: .4; }
+.sf-quit { font-size: 18px; padding: 8px 16px; }
+.sf-help { position: absolute; right: 14px; top: 14px; font-size: 15px; padding: 2px 8px; background: transparent; color: #8a5a3b;
+  border: 1px solid #b9825a; border-radius: 3px; cursor: pointer; }
+.sf-help:hover { color: #b8322a; border-color: #b8322a; }
+
+/* ───── 右：白泽、答话、问题签 ───── */
+.sf-baize { position: absolute; left: 1214px; top: 96px; width: 340px; height: 330px; overflow: hidden; z-index: 4; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+.sf-baize-img { position: absolute; left: 32px; top: 0; width: 276px; height: 368px; }
+.sf-baize-glow { position: absolute; left: 50%; top: 70px; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(244,215,122,.8), rgba(201,164,92,0) 70%); mix-blend-mode: screen; }
+.sf-baize.open .sf-baize-glow { animation: sf-eye 2.4s ease-out forwards; }
+@keyframes sf-eye { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: 1; transform: scale(1.4); } 100% { opacity: .5; transform: scale(1); } }
+
+.sf-bubble { position: absolute; left: 1200px; top: 420px; width: 370px; min-height: 80px; z-index: 6; padding: 14px 20px;
+  background: rgba(13,11,10,.9); border: 1px solid #c9a45c; border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.6);
+  font-family: var(--kai); font-size: 23px; line-height: 1.5; letter-spacing: 1px; color: #efe3cc; display: flex; align-items: center; }
+.sf-bubble::before { content: "白泽"; position: absolute; left: 14px; top: -13px; font-size: 15px; letter-spacing: 3px; padding: 0 8px;
+  background: #2a1d16; border: 1px solid #c9a45c; color: #c9a45c; }
+.sf-bubble::after { content: ""; position: absolute; left: 50%; top: -9px; width: 14px; height: 14px; background: rgba(13,11,10,.95);
+  border-left: 1px solid #c9a45c; border-top: 1px solid #c9a45c; transform: rotate(45deg); }
+.sf-bubble.pop { animation: sf-pop .35s ease-out; }
+@keyframes sf-pop { 0% { transform: translateY(6px); opacity: .3; } 100% { transform: none; opacity: 1; } }
+.mini-shefu.thinking .sf-bubble-text { animation: sf-think 1s ease-in-out infinite; }
+@keyframes sf-think { 50% { opacity: .35; } }
+
+.sf-asks { position: absolute; left: 1200px; top: 516px; width: 370px; height: 356px; z-index: 6; }
+.sf-asks-head { font-family: var(--serif); font-size: 19px; letter-spacing: 4px; color: #d9cbb2; margin: 0 0 6px 2px; text-shadow: 0 0 8px #000; }
+.sf-asks-head small { font-family: var(--kai); font-size: 15px; letter-spacing: 1px; color: #b9825a; margin-left: 8px; }
+.sf-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 6px; }
+.sf-chip { height: 33px; padding: 0 6px; font-size: 16px; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: clip;
+  color: #efe3cc; background: #2a1d16; border: 1px solid #6b4a33; border-left: 4px solid #8a5a3b; border-radius: 2px; cursor: pointer; text-align: left;
+  transition: background .15s, border-color .15s; }
+.sf-chip:hover:not(:disabled) { background: #3d2a1f; border-color: #c9a45c; }
+.sf-chip.asked { color: #8a5a3b; background: #1a1414; border-color: #2a1d16; text-decoration: line-through; text-decoration-color: rgba(185,130,90,.6); }
+.sf-chip:disabled { cursor: default; }
+.sf-chip:disabled:not(.asked) { opacity: .45; }
+.sf-type { display: flex; gap: 6px; margin-top: 8px; }
+.sf-input { flex: 1; height: 40px; padding: 0 10px; font-family: var(--kai); font-size: 19px; color: #1a1414; background: #e4d3b4;
+  border: 1px solid #1a1414; outline: none; user-select: text; -webkit-user-select: text; }
+.sf-input:focus { box-shadow: 0 0 0 2px #c9a45c; }
+.sf-input:disabled { opacity: .5; }
+.sf-type-go { width: 56px; font-size: 22px; color: #efe3cc; background: #b8322a; border: 1px solid #e07b70; cursor: pointer; }
+.sf-type-go:disabled { opacity: .4; cursor: default; }
+.mini-shefu.typing .sf-chip { height: 30px; font-size: 15px; }
+
+/* ───── 结果 ───── */
+.sf-result { position: absolute; left: 404px; top: 650px; width: 752px; z-index: 12; opacity: 0; pointer-events: none; transform: translateY(20px);
+  transition: opacity .5s, transform .5s; }
+.sf-result.on { opacity: 1; pointer-events: auto; transform: none; }
+.sf-result-card { position: relative; padding: 16px 26px 18px; background: rgba(239,227,204,.97); color: #1a1414; border: 2px solid #1a1414;
+  box-shadow: inset 0 0 0 5px rgba(239,227,204,.97), inset 0 0 0 6px #b9825a, 0 10px 30px rgba(0,0,0,.7); }
+.sf-result-card.win { box-shadow: inset 0 0 0 5px rgba(239,227,204,.97), inset 0 0 0 6px #c9a45c, 0 0 40px rgba(244,215,122,.5), 0 10px 30px rgba(0,0,0,.7); }
+.sf-result-head { font-family: var(--serif); font-size: 30px; letter-spacing: 8px; color: #b8322a; }
+.sf-result-card.lose .sf-result-head { color: #2a1d16; }
+.sf-result-head small { font-family: var(--kai); font-size: 18px; letter-spacing: 1px; color: #5a3a26; margin-left: 14px; }
+.sf-result-src { font-size: 16px; color: #8a5a3b; margin-top: 4px; }
+.sf-result-text { font-family: var(--kai); font-size: 21px; line-height: 1.6; margin-top: 4px; padding-right: 110px; }
+.sf-result-ok { position: absolute; right: 22px; bottom: 18px; }
+
+/* ───── 原文 ───── */
+.sf-detail, .sf-intro { position: absolute; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; background: rgba(13,11,10,.7); }
+.sf-detail.on, .sf-intro.on { display: flex; animation: fadein .25s; }
+.sf-detail-card, .sf-intro-card { position: relative; width: 780px; padding: 34px 50px 30px; color: #1a1414; background: #efe3cc; border: 2px solid #1a1414;
+  box-shadow: inset 0 0 0 8px #efe3cc, inset 0 0 0 9px #b9825a, 0 16px 40px rgba(0,0,0,.8); }
+.sf-detail-card::before, .sf-intro-card::before, .sf-detail-card::after, .sf-intro-card::after { content: ""; position: absolute; left: -14px; right: -14px; height: 20px;
+  background: #2a1d16; border: 1.6px solid #1a1414; border-radius: 10px; }
+.sf-detail-card::before, .sf-intro-card::before { top: -14px; }
+.sf-detail-card::after, .sf-intro-card::after { bottom: -14px; }
+.sf-detail-name { font-family: var(--serif); font-weight: bold; font-size: 44px; letter-spacing: 12px; }
+.sf-detail-src { font-size: 18px; color: #8a5a3b; margin: 2px 0 14px; }
+.sf-detail-text { font-family: var(--kai); font-size: 26px; line-height: 1.7; padding: 12px 0; border-top: 1px solid #b9825a; border-bottom: 1px solid #b9825a; }
+.sf-detail-shi { font-size: 20px; line-height: 1.7; color: #2a1d16; margin-top: 12px; }
+.sf-detail-close { margin-top: 18px; float: right; }
+
+.sf-intro-title { font-family: var(--serif); font-size: 46px; letter-spacing: 24px; text-align: center; color: #b8322a; }
+.sf-intro-sub { text-align: center; font-family: var(--kai); font-size: 19px; color: #8a5a3b; margin: 2px 0 14px; letter-spacing: 2px; }
+.sf-intro-card ul { margin: 0; padding: 14px 0 0 0; list-style: none; border-top: 1px solid #b9825a; }
+.sf-intro-card li { position: relative; padding-left: 30px; font-family: var(--kai); font-size: 23px; line-height: 1.6; margin-bottom: 10px; }
+.sf-intro-card li::before { content: ""; position: absolute; left: 6px; top: 13px; width: 10px; height: 10px; background: #b8322a; transform: rotate(45deg); }
+.sf-intro-card b { color: #b8322a; }
+.sf-intro-go { display: block; margin: 16px auto 0; font-size: 26px; padding: 10px 48px; letter-spacing: 10px; }

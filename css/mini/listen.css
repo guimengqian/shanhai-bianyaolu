@@ -1,0 +1,35 @@
+/* 子时 · 循声 */
+.mini-listen { background: #0d0b0a; cursor: default; }
+.mini-listen-bg { position: absolute; inset: 0; width: 1600px; height: 900px; object-fit: cover; filter: brightness(.32) saturate(.7) blur(2px); }
+.mini-listen-map, .mini-listen-cv { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
+.mini-listen-map { pointer-events: none; }
+.mini-listen-cv { cursor: grab; touch-action: none; }
+.mini-listen.grabbing, .mini-listen.grabbing .mini-listen-cv { cursor: grabbing !important; }
+.mini-listen.won .mini-listen-cv { cursor: default; }
+
+.mini-listen-clouds .c1 { animation: mini-listen-drift 14s ease-in-out infinite alternate; }
+.mini-listen-clouds .c2 { animation: mini-listen-drift 18s ease-in-out infinite alternate-reverse; }
+.mini-listen-clouds .c3 { animation: mini-listen-drift 22s ease-in-out infinite alternate; }
+@keyframes mini-listen-drift { to { translate: 40px 0; } }
+.mini-listen-glow { animation: mini-listen-flicker 2.6s ease-in-out infinite; transform-origin: 800px 505px; }
+.mini-listen-lamp { animation: mini-listen-flicker 1.3s ease-in-out infinite; }
+@keyframes mini-listen-flicker { 0%,100% { opacity: .85; } 40% { opacity: 1; } 60% { opacity: .7; } }
+
+.mini-listen-label { position: absolute; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  font-family: var(--kai); font-size: 21px; letter-spacing: 3px; color: #b9a585; padding: 2px 10px;
+  background: rgba(13,11,10,.72); border: 1px solid rgba(138,90,59,.6); transition: color .25s, border-color .25s, box-shadow .25s; }
+.mini-listen-label.on { color: var(--paper); border-color: var(--ochre2); box-shadow: 0 0 14px rgba(201,164,92,.25); }
+.mini-listen-label.no { animation: mini-listen-no .45s; }
+.mini-listen-label.hit { color: #e8f2ec; border-color: var(--rust); box-shadow: 0 0 22px rgba(95,160,138,.55); }
+@keyframes mini-listen-no { 0%,100% { translate: 0 0; } 25% { translate: -6px 0; } 50% { translate: 5px 0; } 75% { translate: -3px 0; } }
+
+.mini-listen-seal { position: absolute; transform: translate(-50%, -50%) scale(1.6); opacity: 0; pointer-events: none;
+  font-family: var(--serif); font-size: 46px; font-weight: bold; letter-spacing: 6px; color: #f3e6cf; padding: 6px 14px 6px 20px;
+  background: var(--red); border: 2px solid #e07b70; box-shadow: 0 0 0 4px rgba(184,50,42,.3), 0 0 40px rgba(184,50,42,.5);
+  transition: opacity .5s, transform .6s cubic-bezier(.2,1.6,.4,1); }
+.mini-listen-seal.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+.mini-listen-ok { position: absolute; right: 70px; bottom: 60px; font-family: var(--kai); font-size: 24px; letter-spacing: 6px; z-index: 30; }
+.mini-listen.won .mini-listen-ok { opacity: 0; transition: opacity .4s; }
+.mini-listen.shake .mini-listen-cv { animation: mini-listen-shake .4s; }
+@keyframes mini-listen-shake { 0%,100% { translate: 0 0; } 20% { translate: -5px 2px; } 40% { translate: 4px -3px; } 60% { translate: -3px 1px; } 80% { translate: 2px 2px; } }

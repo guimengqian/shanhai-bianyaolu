@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<title>山海辨妖录 · 卷一 · 钩吾诡兽</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/figures.css">
+<link rel="stylesheet" href="css/cine.css">
+<link rel="stylesheet" href="css/mini/common.css">
+<link rel="stylesheet" href="css/mini/rub.css">
+<link rel="stylesheet" href="css/mini/moonstone.css">
+<link rel="stylesheet" href="css/mini/lamp.css">
+<link rel="stylesheet" href="css/mini/listen.css">
+<link rel="stylesheet" href="css/mini/yarrow.css">
+<link rel="stylesheet" href="css/mini/trace.css">
+<link rel="stylesheet" href="css/mini/call.css">
+<link rel="stylesheet" href="css/mini/chase.css">
+<link rel="stylesheet" href="css/mini/breath.css">
+<link rel="stylesheet" href="css/mini/idiom.css">
+<link rel="stylesheet" href="css/mini/untangle.css">
+<link rel="stylesheet" href="css/mini/soot.css">
+<link rel="stylesheet" href="css/mini/jigsaw.css">
+</head>
+<body>
+<div id="backdrop"></div>
+  <div id="stage">
+  <!-- 场景层 -->
+  <div id="scene">
+    <div id="bg"></div>
+    <div id="tint"></div>
+    <div id="hots"></div>
+    <div id="actors"></div>
+    <div id="npcs"></div>
+    <div id="fg"></div>
+  </div>
+  <img id="portrait" class="portrait" alt="">
+  <img id="portrait2" class="portrait right" alt="">
+  <div id="center-art"></div>
+
+  <!-- 顶部状态 -->
+  <div id="hud" class="hidden">
+    <div id="hud-time">
+      <div class="shichen"></div>
+      <div class="incense"><div class="stick"></div><div class="ember"></div></div>
+      <div class="left"></div>
+    </div>
+    <div id="hud-goal" class="hidden"></div>
+    <div id="hud-tools">
+      <div id="hud-ink" title="墨"></div>
+      <button class="tool" data-act="map"><span>地</span>图</button>
+      <button class="tool" data-act="gua" id="btn-gua"><span>起</span>卦</button>
+      <button class="tool" data-act="got" id="btn-got"><span>已</span>收集<em>0</em></button>
+      <button class="tool" data-act="book" id="btn-book"><span>辨</span>妖录</button>
+      <button class="tool" data-act="pen" id="btn-pen"><span>问</span>笔</button>
+      <button class="tool menu" data-act="menu" id="btn-menu" title="菜单（Esc）：存档、读档、回看、设置、重开"><i></i>菜单</button>
+    </div>
+  </div>
+  <div id="loc-name"></div>
+
+  <!-- 对话框 -->
+  <div id="dialog" class="hidden">
+    <div class="nameplate"></div>
+    <div class="text"></div>
+    <div class="next">▼</div>
+  </div>
+
+  <!-- 各类浮层 -->
+  <div id="layer"></div>
+  <svg id="inklayer" viewBox="0 0 1600 900" width="1600" height="900"></svg>
+  <div id="toast"></div>
+  <div id="fade"></div>
+</div>
+
+<script>window.BZ = window.BZ || {};</script>
+<script src="js/mobile.js"></script>
+<script src="js/data.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/depth.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/art.js"></script>
+<script src="js/world.js"></script>
+<script src="js/cine.js"></script>
+<script src="js/audio_index.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/voice_index.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/mini/common.js"></script>
+<script src="js/mini/rub.js"></script>
+<script src="js/mini/moonstone.js"></script>
+<script src="js/mini/lamp.js"></script>
+<script src="js/mini/listen.js"></script>
+<script src="js/mini/yarrow.js"></script>
+<script src="js/mini/trace.js"></script>
+<script src="js/mini/call.js"></script>
+<script src="js/mini/chase.js"></script>
+<script src="js/mini/breath.js"></script>
+<script src="js/mini/idiom.js"></script>
+<script src="js/mini/untangle.js"></script>
+<script src="js/mini/soot.js"></script>
+<script src="js/mini/jigsaw.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
